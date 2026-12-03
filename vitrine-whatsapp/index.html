@@ -1,0 +1,407 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><script>/* Sideral: downloads fora do Claude */(function(){if(window.claude)return;function mime(n){n=(n||'').toLowerCase();if(n.endsWith('.svg'))return'image/svg+xml';if(n.endsWith('.png'))return'image/png';if(n.endsWith('.jpg')||n.endsWith('.jpeg'))return'image/jpeg';if(n.endsWith('.zip'))return'application/zip';if(n.endsWith('.json'))return'application/json';if(n.endsWith('.csv'))return'text/csv;charset=utf-8';if(n.endsWith('.pdf'))return'application/pdf';return'text/plain;charset=utf-8';}
+var downloads={save:async function(o){o=o||{};var d=o.data,b;if(d instanceof Blob)b=d;else b=new Blob([d],{type:o.mimeType||o.type||mime(o.filename)});var u=URL.createObjectURL(b);var a=document.createElement('a');a.href=u;a.download=o.filename||'arquivo';document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(u);a.remove();},4000);return{ok:true};}};
+window.claude={use:async function(c){if(c==='downloads')return downloads;return null;}};})();</script><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Vitrine de WhatsApp</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: uma coluna no celular, duas no computador — prévia da imagem ao lado dos campos; mensagens prontas no fim */
+:root{
+  --bg:#EEEEEC; --surface:#FFFFFF; --ink:#26282B; --muted:#62666C; --line:#D6D7D4; --field:#F6F6F4;
+  --gold:#F5C400; --gold-ink:#26282B; --gold-soft:#FFF4C2;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F; --field:#1F2123;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F; --field:#1F2123;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:1040px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:8px}
+header h1{font-size:clamp(32px, 9vw, 48px);font-weight:800;letter-spacing:-.015em}
+header h1 span{background:linear-gradient(transparent 62%, var(--gold) 62%);padding:0 3px}
+header p{color:var(--muted);max-width:56ch}
+
+.layout{display:grid;grid-template-columns:minmax(0,1fr);gap:22px}
+@media (min-width:860px){.layout{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}.preview{position:sticky;top:calc(env(safe-area-inset-top, 0px) + 16px)}}
+.col{display:flex;flex-direction:column;gap:18px;min-width:0}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
+.full{grid-column:1 / -1}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted);min-width:0}
+input{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.unit{position:relative}
+.unit.pre input{padding-left:38px}
+.unit.pre i{position:absolute;left:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted);pointer-events:none;font-family:var(--mono)}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer;display:inline-flex;align-items:center;gap:8px}
+.chip i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(0,0,0,.15)}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.chip:focus-visible,.btn:focus-visible,.icon:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.items{display:flex;flex-direction:column;gap:10px}
+.item{display:grid;grid-template-columns:56px minmax(0,1fr) auto;gap:10px;align-items:start;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--field)}
+.item .fields{display:grid;grid-template-columns:minmax(0,1fr) 110px;gap:8px;min-width:0}
+.item .fields .detail{grid-column:1 / -1}
+.item input{padding:8px 10px;font-size:15px;background:var(--surface)}
+.photo{position:relative;width:56px;height:56px;border-radius:10px;border:1.5px dashed var(--line);background:var(--surface);display:grid;place-items:center;overflow:hidden;cursor:pointer;font-size:11px;font-weight:700;color:var(--muted);text-align:center;line-height:1.1}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.photo input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.icon{appearance:none;border:0;background:transparent;color:var(--muted);font:inherit;font-size:20px;line-height:1;width:32px;height:32px;border-radius:8px;cursor:pointer}
+.icon:hover{background:var(--surface);color:var(--ink)}
+.btn{appearance:none;font:inherit;font-weight:700;font-size:15px;background:var(--gold);color:var(--gold-ink);border:0;border-radius:10px;padding:12px 16px;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn[disabled]{opacity:.5;cursor:default}
+.hint{font-size:13px;color:var(--muted)}
+
+.preview{display:flex;flex-direction:column;gap:12px}
+.frame{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;justify-content:center}
+.frame canvas,.frame img{display:block;max-width:100%;height:auto;max-height:70vh;border-radius:8px;box-shadow:0 6px 24px rgba(0,0,0,.12)}
+.actions{display:flex;flex-wrap:wrap;gap:10px}
+.status{font-size:14px;min-height:1.5em}
+
+.msgs{display:flex;flex-direction:column;gap:14px}
+.msg{display:flex;flex-direction:column;gap:8px}
+.msg h3{margin:0;font-size:15px;font-weight:700}
+.msg pre{margin:0;font-family:var(--body);background:var(--field);border:1.5px solid var(--line);border-radius:12px;padding:12px;font-size:15px;white-space:pre-wrap;overflow-wrap:anywhere}
+.msg .btn{align-self:flex-start;padding:9px 14px;font-size:14px}
+.foot{font-size:13px;color:var(--muted)}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Pepita · Ferramenta 03</span>
+    <h1>Vitrine de <span>WhatsApp</span></h1>
+    <p>Monte o cardápio dos seus produtos em imagem para postar no status e mandar no catálogo. Troque o exemplo pelos seus produtos, preços e fotos.</p>
+  </header>
+
+  <div class="layout">
+    <aside class="preview col" aria-label="Prévia da imagem">
+      <div class="frame"><canvas id="cv" width="1080" height="1920" role="img" aria-label="Prévia do cardápio"></canvas></div>
+      <div class="actions">
+        <button class="btn" id="save">Salvar imagem</button>
+        <button class="btn ghost" id="showimg">Ver para segurar e salvar</button>
+      </div>
+      <p class="status" id="status" aria-live="polite"></p>
+      <div class="frame" id="imgbox" hidden><img id="outimg" alt="Cardápio pronto. Toque e segure para salvar."></div>
+    </aside>
+
+    <div class="col">
+      <section class="panel" aria-labelledby="t-marca">
+        <h2 id="t-marca">Sua marca</h2>
+        <div class="grid">
+          <label class="full" for="brand">Nome da marca
+            <input id="brand" type="text" maxlength="32" value="Ateliê Pepita">
+          </label>
+          <label class="full" for="tagline">Frase curta
+            <input id="tagline" type="text" maxlength="48" value="Personalizados feitos à mão, com o seu nome">
+          </label>
+          <label for="phone">WhatsApp
+            <input id="phone" type="text" inputmode="tel" maxlength="20" value="(00) 00000-0000">
+          </label>
+          <label for="info">Prazo ou entrega
+            <input id="info" type="text" maxlength="40" value="Pronto em 3 dias · retirada ou entrega">
+          </label>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="t-estilo">
+        <h2 id="t-estilo">Formato e estilo</h2>
+        <div class="chips" role="group" aria-label="Formato">
+          <button class="chip" id="f-status" data-f="status" aria-pressed="true">Status · em pé</button>
+          <button class="chip" id="f-quad" data-f="quad" aria-pressed="false">Catálogo · quadrado</button>
+        </div>
+        <div class="chips" role="group" aria-label="Estilo">
+          <button class="chip" id="s-kraft" data-s="kraft" aria-pressed="true"><i style="background:#E8D9BF"></i>Kraft</button>
+          <button class="chip" id="s-festa" data-s="festa" aria-pressed="false"><i style="background:#F7D3DE"></i>Festa</button>
+          <button class="chip" id="s-limpo" data-s="limpo" aria-pressed="false"><i style="background:#F5C400"></i>Limpo</button>
+          <button class="chip" id="s-noite" data-s="noite" aria-pressed="false"><i style="background:#2B2D31"></i>Noite</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="t-prod">
+        <h2 id="t-prod">Produtos</h2>
+        <p class="hint" id="limit-hint">Até 6 no status e 4 no quadrado. Toque no quadrado para pôr uma foto.</p>
+        <div class="items" id="items"></div>
+        <button class="btn ghost" id="add">Adicionar produto</button>
+      </section>
+
+      <section class="panel" aria-labelledby="t-msgs">
+        <h2 id="t-msgs">Mensagens prontas</h2>
+        <div class="msgs" id="msgs"></div>
+      </section>
+    </div>
+  </div>
+
+  <p class="foot">Dica: poste a vitrine no status pelo menos três vezes por semana e mande para quem já comprou de você. As fotos ficam só no seu aparelho e não são enviadas para nenhum lugar.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const STYLES = {
+  kraft:{bg:"#E8D9BF", card:"#F4EBDA", ink:"#3B2F25", soft:"#7A6A57", pill:"#5E6B3A", pillInk:"#F4EBDA", ph:"#D9C7A6"},
+  festa:{bg:"#F7D3DE", card:"#FFFFFF", ink:"#4A2340", soft:"#8C5A7D", pill:"#D9476E", pillInk:"#FFFFFF", ph:"#F3BFD0"},
+  limpo:{bg:"#F1F1EF", card:"#FFFFFF", ink:"#26282B", soft:"#62666C", pill:"#F5C400", pillInk:"#26282B", ph:"#E2E2DE"},
+  noite:{bg:"#1F2023", card:"#2B2D31", ink:"#F3F1EC", soft:"#A9A7A1", pill:"#F5C400", pillInk:"#1F2023", ph:"#3A3C41"}
+};
+let fmt = "status", sty = "kraft";
+let items = [
+  {name:"Topo de bolo em acrílico", price:"39,90", detail:"Nome e idade, várias cores", img:null},
+  {name:"Lembrancinha com nome", price:"4,90", detail:"Chaveiro ou ímã · mínimo 20", img:null},
+  {name:"Tag escolar", price:"12,90", detail:"Para mochila e lancheira", img:null},
+  {name:"Caixa de doces em MDF", price:"18,90", detail:"Para 4 doces, tampa gravada", img:null},
+  {name:"Plaquinha de maternidade", price:"69,90", detail:"Nome do bebê, 25 × 20 cm", img:null}
+];
+
+try{
+  const s = JSON.parse(localStorage.getItem("pepita-vitrine") || "null");
+  if(s){
+    ["brand","tagline","phone","info"].forEach(k => { if(s[k] != null) $(k).value = s[k]; });
+    if(s.fmt) fmt = s.fmt; if(s.sty && STYLES[s.sty]) sty = s.sty;
+    if(Array.isArray(s.items) && s.items.length) items = s.items.map(i => ({name:i.name||"", price:i.price||"", detail:i.detail||"", img:null}));
+  }
+}catch(e){}
+
+function persist(){
+  try{
+    localStorage.setItem("pepita-vitrine", JSON.stringify({
+      brand:$("brand").value, tagline:$("tagline").value, phone:$("phone").value, info:$("info").value,
+      fmt, sty, items:items.map(({name,price,detail}) => ({name,price,detail}))
+    }));
+  }catch(e){}
+}
+
+/* ---------- lista de produtos ---------- */
+function renderItems(){
+  const box = $("items");
+  box.innerHTML = "";
+  items.forEach((it, i) => {
+    const row = document.createElement("div");
+    row.className = "item";
+    row.innerHTML = `
+      <label class="photo" for="img-${i}" aria-label="Foto do produto ${i+1}">${it.img ? "" : "Foto"}<input id="img-${i}" type="file" accept="image/*"></label>
+      <div class="fields">
+        <input id="nm-${i}" type="text" maxlength="34" placeholder="Nome do produto" aria-label="Nome do produto ${i+1}">
+        <span class="unit pre"><input id="pr-${i}" type="text" inputmode="decimal" maxlength="9" placeholder="0,00" aria-label="Preço do produto ${i+1}"><i>R$</i></span>
+        <input class="detail" id="dt-${i}" type="text" maxlength="40" placeholder="Detalhe curto (opcional)" aria-label="Detalhe do produto ${i+1}">
+      </div>
+      <button class="icon" id="rm-${i}" aria-label="Remover produto ${i+1}" title="Remover">×</button>`;
+    box.appendChild(row);
+    $("nm-"+i).value = it.name; $("pr-"+i).value = it.price; $("dt-"+i).value = it.detail;
+    if(it.img){ const im = document.createElement("img"); im.src = it.img.src; im.alt = ""; row.querySelector(".photo").prepend(im); }
+    $("nm-"+i).oninput = e => { it.name = e.target.value; changed(); };
+    $("pr-"+i).oninput = e => { it.price = e.target.value; changed(); };
+    $("dt-"+i).oninput = e => { it.detail = e.target.value; changed(); };
+    $("rm-"+i).onclick = () => { items.splice(i,1); renderItems(); changed(); };
+    $("img-"+i).onchange = e => {
+      const f = e.target.files && e.target.files[0]; if(!f) return;
+      const r = new FileReader();
+      r.onload = () => { const im = new Image(); im.onload = () => { it.img = im; renderItems(); draw(); }; im.src = r.result; };
+      r.readAsDataURL(f);
+    };
+  });
+  $("add").disabled = items.length >= 6;
+}
+
+/* ---------- desenho ---------- */
+const cv = $("cv"), ctx = cv.getContext("2d");
+const DISPLAY = '"Bricolage Grotesque", "Trebuchet MS", sans-serif';
+const BODY = '"Figtree", "Segoe UI", sans-serif';
+
+function rr(x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+function fit(text, max){ if(ctx.measureText(text).width <= max) return text; while(text.length && ctx.measureText(text + "…").width > max) text = text.slice(0,-1); return text + "…"; }
+function wrap2(text, max){
+  const words = text.split(/\s+/); let l1 = "", i = 0;
+  for(; i < words.length; i++){ const t = l1 ? l1 + " " + words[i] : words[i]; if(ctx.measureText(t).width > max && l1) break; l1 = t; }
+  const rest = words.slice(i).join(" ");
+  return rest ? [fit(l1,max), fit(rest,max)] : [fit(l1,max)];
+}
+function priceText(p){ const v = String(p).trim(); return v ? "R$ " + v : ""; }
+
+function draw(){
+  const S = STYLES[sty];
+  const W = 1080, H = fmt === "status" ? 1920 : 1080;
+  cv.width = W; cv.height = H;
+  const max = fmt === "status" ? 6 : 4;
+  const list = items.filter(i => i.name.trim()).slice(0, max);
+  const pad = 72;
+
+  ctx.fillStyle = S.bg; ctx.fillRect(0,0,W,H);
+
+  // cabeçalho
+  let y = fmt === "status" ? 150 : 96;
+  ctx.fillStyle = S.ink; ctx.textBaseline = "alphabetic"; ctx.textAlign = "left";
+  ctx.font = `800 ${fmt === "status" ? 96 : 76}px ${DISPLAY}`;
+  const brand = $("brand").value.trim() || "Sua marca";
+  ctx.fillText(fit(brand, W - pad*2), pad, y);
+  y += fmt === "status" ? 64 : 52;
+  ctx.fillStyle = S.soft; ctx.font = `500 ${fmt === "status" ? 38 : 32}px ${BODY}`;
+  ctx.fillText(fit($("tagline").value.trim(), W - pad*2), pad, y);
+  y += fmt === "status" ? 50 : 36;
+  ctx.fillStyle = S.pill; ctx.fillRect(pad, y, 120, 8);
+  y += fmt === "status" ? 54 : 36;
+
+  // rodapé
+  const footH = fmt === "status" ? 230 : 150;
+  const listBottom = H - footH - (fmt === "status" ? 40 : 24);
+
+  // produtos
+  const gap = fmt === "status" ? 22 : 16;
+  const n = Math.max(1, list.length);
+  const rowH = Math.min(fmt === "status" ? 230 : 190, (listBottom - y - gap*(n-1)) / n);
+  list.forEach((it, i) => {
+    const ry = y + i*(rowH + gap);
+    ctx.fillStyle = S.card; rr(pad, ry, W - pad*2, rowH, 28); ctx.fill();
+    const ph = rowH - 32, px = pad + 16, py = ry + 16;
+    ctx.save(); rr(px, py, ph, ph, 20); ctx.clip();
+    if(it.img){
+      const s = Math.max(ph / it.img.width, ph / it.img.height);
+      const iw = it.img.width*s, ih = it.img.height*s;
+      ctx.drawImage(it.img, px + (ph-iw)/2, py + (ph-ih)/2, iw, ih);
+    } else {
+      ctx.fillStyle = S.ph; ctx.fillRect(px, py, ph, ph);
+      ctx.fillStyle = S.soft; ctx.font = `800 ${Math.round(ph*0.42)}px ${DISPLAY}`; ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText((it.name.trim()[0] || "•").toUpperCase(), px + ph/2, py + ph/2 + 4);
+      ctx.textAlign = "left"; ctx.textBaseline = "alphabetic";
+    }
+    ctx.restore();
+
+    const tx = px + ph + 28;
+    const price = priceText(it.price);
+    ctx.font = `800 ${Math.round(rowH*0.2)}px ${BODY}`;
+    const pw = price ? ctx.measureText(price).width + 44 : 0;
+    const textMax = W - pad - 24 - tx - (pw ? pw + 20 : 0);
+    // preço
+    if(price){
+      const pH = Math.round(rowH*0.34), pX = W - pad - 24 - pw, pY = ry + (rowH - pH)/2;
+      ctx.fillStyle = S.pill; rr(pX, pY, pw, pH, pH/2); ctx.fill();
+      ctx.fillStyle = S.pillInk; ctx.textBaseline = "middle"; ctx.fillText(price, pX + 22, pY + pH/2 + 2); ctx.textBaseline = "alphabetic";
+    }
+    // nome e detalhe
+    ctx.fillStyle = S.ink; ctx.font = `700 ${Math.round(rowH*0.17)}px ${BODY}`;
+    const lines = wrap2(it.name.trim(), textMax);
+    const lh = Math.round(rowH*0.2);
+    const hasDetail = !!it.detail.trim();
+    const block = lines.length*lh + (hasDetail ? lh*0.95 : 0);
+    let ty = ry + (rowH - block)/2 + lh*0.8;
+    lines.forEach(l => { ctx.fillText(l, tx, ty); ty += lh; });
+    if(hasDetail){ ctx.fillStyle = S.soft; ctx.font = `500 ${Math.round(rowH*0.13)}px ${BODY}`; ctx.fillText(fit(it.detail.trim(), textMax), tx, ty + 2); }
+  });
+  if(!list.length){
+    ctx.fillStyle = S.soft; ctx.font = `500 40px ${BODY}`; ctx.fillText("Adicione seus produtos", pad, y + 60);
+  }
+
+  // rodapé
+  const fy = H - footH;
+  ctx.fillStyle = S.pill; ctx.fillRect(0, fy, W, footH);
+  ctx.fillStyle = S.pillInk;
+  ctx.font = `600 ${fmt === "status" ? 34 : 28}px ${BODY}`;
+  ctx.fillText("Peça pelo WhatsApp", pad, fy + (fmt === "status" ? 78 : 52));
+  ctx.font = `800 ${fmt === "status" ? 72 : 52}px ${DISPLAY}`;
+  ctx.fillText(fit($("phone").value.trim(), W - pad*2), pad, fy + (fmt === "status" ? 160 : 108));
+  const info = $("info").value.trim();
+  if(info){
+    ctx.font = `500 ${fmt === "status" ? 30 : 24}px ${BODY}`; ctx.textAlign = "right";
+    ctx.fillText(fit(info, W/2 - pad), W - pad, fy + (fmt === "status" ? 78 : 52)); ctx.textAlign = "left";
+  }
+
+  const hidden = items.filter(i => i.name.trim()).length - list.length;
+  $("limit-hint").textContent = hidden > 0
+    ? `${hidden} ${hidden === 1 ? "produto ficou" : "produtos ficaram"} de fora. No ${fmt === "status" ? "status cabem 6" : "quadrado cabem 4"}.`
+    : "Até 6 no status e 4 no quadrado. Toque no quadrado para pôr uma foto.";
+  $("imgbox").hidden = true;
+}
+
+/* ---------- mensagens ---------- */
+function renderMsgs(){
+  const brand = $("brand").value.trim() || "minha marca";
+  const named = items.filter(i => i.name.trim());
+  const first = named[0], second = named[1];
+  const phone = $("phone").value.trim();
+  const list = [
+    ["Para quem você já conhece",
+`Oi! Comecei a fazer personalizados com máquina laser e montei a ${brand} 😊
+${first ? `\nTenho ${first.name.toLowerCase()}${first.price ? " a partir de R$ " + first.price : ""}` : ""}${second ? ` e ${second.name.toLowerCase()}${second.price ? " por R$ " + second.price : ""}` : ""}${first ? "." : ""}
+
+Tudo com o nome ou a arte que você quiser. Se tiver alguma festa ou presente chegando, me chama que eu te mando as opções!`],
+    ["Legenda para o status",
+`Feito aqui, com o seu nome ✨
+Encomendas pelo WhatsApp${phone ? " " + phone : ""}. ${$("info").value.trim()}`],
+    ["Depois da entrega",
+`Oi! Gostou do seu pedido? Se puder, me manda uma foto dele na festa ou em uso, eu adoraria ver 🥰
+
+E se alguém perguntar onde você fez, pode passar meu número. Indicação de cliente é o que mais ajuda quem está começando!`]
+  ];
+  $("msgs").innerHTML = list.map(([t, m], i) =>
+    `<div class="msg"><h3>${t}</h3><pre id="m-${i}"></pre><button class="btn" id="cp-${i}">Copiar</button></div>`).join("");
+  list.forEach(([, m], i) => {
+    $("m-"+i).textContent = m;
+    $("cp-"+i).onclick = () => copy($("m-"+i), $("cp-"+i));
+  });
+}
+function copy(el, btn){
+  const done = () => { btn.textContent = "Copiado"; setTimeout(() => btn.textContent = "Copiar", 1600); };
+  const fallback = () => { const r = document.createRange(); r.selectNodeContents(el); const s = getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Selecionado. Copie pelo menu"; };
+  try{ navigator.clipboard.writeText(el.textContent).then(done, fallback); }catch(e){ fallback(); }
+}
+
+/* ---------- salvar ---------- */
+let downloads = null;
+(async () => {
+  try{ downloads = window.claude && window.claude.use ? await window.claude.use("downloads") : null; }catch(e){ downloads = null; }
+  if(!downloads) $("save").hidden = true;
+})();
+
+function fileName(){
+  const b = ($("brand").value.trim() || "vitrine").normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-zA-Z0-9]+/g,"-").replace(/^-|-$/g,"").toLowerCase();
+  return `${b}-${fmt === "status" ? "status" : "catalogo"}.png`;
+}
+$("save").onclick = () => {
+  if(!downloads) return;
+  $("status").textContent = "Preparando a imagem…";
+  cv.toBlob(async blob => {
+    if(!blob){ $("status").textContent = "Não deu para gerar a imagem. Use o botão ao lado."; return; }
+    try{
+      await downloads.save({filename:fileName(), data:blob});
+      $("status").textContent = "Imagem salva. Agora é só postar no status.";
+    }catch(err){
+      const c = err && err.code;
+      $("status").textContent = c === "declined" ? "Tudo bem, a imagem não foi salva."
+        : c === "rate_limited" ? "Já tem um pedido de salvar aberto. Confirme ou espere um pouco."
+        : "Não deu para salvar por aqui. Use Ver para segurar e salvar.";
+    }
+  }, "image/png");
+};
+$("showimg").onclick = () => {
+  $("outimg").src = cv.toDataURL("image/png");
+  $("imgbox").hidden = false;
+  $("status").textContent = "No celular, toque e segure na imagem e escolha Salvar.";
+  $("imgbox").scrollIntoView({behavior:"smooth", block:"nearest"});
+};
+
+/* ---------- eventos ---------- */
+function changed(){ draw(); renderMsgs(); persist(); }
+["brand","tagline","phone","info"].forEach(k => $(k).addEventListener("input", changed));
+document.querySelectorAll("[data-f]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.f === fmt); b.onclick = () => { fmt = b.dataset.f; document.querySelectorAll("[data-f]").forEach(x => x.setAttribute("aria-pressed", x === b)); changed(); }; });
+document.querySelectorAll("[data-s]").forEach(b => { b.setAttribute("aria-pressed", b.dataset.s === sty); b.onclick = () => { sty = b.dataset.s; document.querySelectorAll("[data-s]").forEach(x => x.setAttribute("aria-pressed", x === b)); changed(); }; });
+$("add").onclick = () => { if(items.length < 6){ items.push({name:"", price:"", detail:"", img:null}); renderItems(); $("nm-"+(items.length-1)).focus(); } };
+
+renderItems(); renderMsgs(); draw();
+(document.fonts && document.fonts.load ? Promise.all([document.fonts.load(`800 60px ${DISPLAY}`), document.fonts.load(`700 40px ${BODY}`), document.fonts.load(`500 40px ${BODY}`), document.fonts.load(`800 40px ${BODY}`)]) : Promise.resolve()).then(draw, draw);
+</script>
+
+</body></html>

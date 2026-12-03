@@ -1,0 +1,281 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Quantos Cabem na Chapa</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: ferramenta de uma coluna — peça e chapa em cima, resultado grande, chapa 60x40 em escala, custos do pedido */
+:root{
+  --bg:#EEEEEC; --surface:#FFFFFF; --ink:#26282B; --muted:#62666C; --line:#D6D7D4; --field:#F6F6F4;
+  --gold:#F5C400; --gold-ink:#26282B; --gold-soft:#FFF4C2; --sheet:#E9DCC2; --piece:#C9A86A; --piece2:#9DB3A2;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F; --field:#1F2123;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; --sheet:#4A4031; --piece:#C9A86A; --piece2:#7F9A86; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F; --field:#1F2123;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; --sheet:#4A4031; --piece:#C9A86A; --piece2:#7F9A86; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:8px}
+header h1{font-size:clamp(32px, 9vw, 48px);font-weight:800;letter-spacing:-.015em}
+header h1 span{background:linear-gradient(transparent 62%, var(--gold) 62%);padding:0 3px}
+header p{color:var(--muted);max-width:52ch}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:18px;font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
+.full{grid-column:1 / -1}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted);min-width:0}
+input,select{font:inherit;font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0}
+input{font-family:var(--mono);font-variant-numeric:tabular-nums}
+input:focus,select:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.unit{position:relative}
+.unit input{padding-right:40px}
+.unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted);pointer-events:none;font-family:var(--mono)}
+.unit.pre input{padding-left:38px;padding-right:12px}
+.unit.pre i{left:12px;right:auto}
+.hint{font-size:12.5px;font-weight:500;color:var(--muted)}
+details summary{cursor:pointer;font-size:14px;font-weight:700;color:var(--ink)}
+details[open] summary{margin-bottom:12px}
+
+/* Resultado */
+.result{display:flex;flex-direction:column;gap:12px;background:var(--surface);border:2px solid var(--gold);border-radius:14px;padding:16px}
+.big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.big b{font-family:var(--display);font-size:clamp(56px, 16vw, 84px);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums}
+.big span{font-size:18px;font-weight:600}
+.sheet{width:100%;max-width:100%;aspect-ratio:60/40;display:block}
+.legend{display:flex;flex-wrap:wrap;gap:14px;font-size:13px;color:var(--muted)}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.row.key{font-weight:700}
+.row.key b{font-size:20px;color:var(--ink)}
+.warn{font-size:14px;background:var(--gold-soft);padding:10px 12px;border-radius:10px}
+.foot{font-size:13px;color:var(--muted)}
+.foot a{color:var(--ink)}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Pepita · Ferramenta 01</span>
+    <h1>Quantos cabem <span>na chapa</span></h1>
+    <p>Escolha a peça, coloque quanto você paga na chapa 60 × 40 e veja quantas peças saem e quanto custa cada uma.</p>
+  </header>
+
+  <section class="panel" aria-labelledby="t-peca">
+    <h2 id="t-peca">A peça</h2>
+    <div class="grid">
+      <label class="full" for="preset">Produto
+        <select id="preset"></select>
+      </label>
+      <label for="pw">Largura
+        <span class="unit"><input id="pw" type="number" inputmode="decimal" min="0.5" step="0.5" value="15"><i>cm</i></span>
+      </label>
+      <label for="ph">Altura
+        <span class="unit"><input id="ph" type="number" inputmode="decimal" min="0.5" step="0.5" value="12"><i>cm</i></span>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-chapa">
+    <h2 id="t-chapa">A chapa e o pedido</h2>
+    <div class="grid">
+      <label class="full" for="mat">Material
+        <select id="mat">
+          <option>MDF 3 mm</option><option>MDF 2 mm</option>
+          <option>Acrílico 2 mm</option><option>Acrílico 3 mm</option><option>Acrílico 4 mm</option>
+          <option>Papel cartão</option><option>Papel kraft</option><option>Papelão</option>
+        </select>
+      </label>
+      <label for="price">Valor da chapa 60 × 40
+        <span class="unit pre"><input id="price" type="number" inputmode="decimal" min="0" step="0.5"><i>R$</i></span>
+        <span class="hint" id="price-hint">Coloque o que você paga</span>
+      </label>
+      <label for="qty">Peças no pedido
+        <span class="unit"><input id="qty" type="number" inputmode="numeric" min="1" step="1" value="30"><i>un</i></span>
+        <span class="hint">Ex.: lembrancinhas de uma festa</span>
+      </label>
+    </div>
+    <details>
+      <summary>Ajustes de corte</summary>
+      <div class="grid">
+        <label for="gap">Espaço entre peças
+          <span class="unit"><input id="gap" type="number" inputmode="decimal" min="0" step="0.1" value="0.5"><i>cm</i></span>
+        </label>
+        <label for="edge">Borda da chapa
+          <span class="unit"><input id="edge" type="number" inputmode="decimal" min="0" step="0.1" value="0.5"><i>cm</i></span>
+        </label>
+        <label for="loss">Perda com erros
+          <span class="unit"><input id="loss" type="number" inputmode="decimal" min="0" max="50" step="1" value="10"><i>%</i></span>
+          <span class="hint">Peças que queimam ou saem tortas</span>
+        </label>
+      </div>
+    </details>
+  </section>
+
+  <section class="result" aria-live="polite" aria-labelledby="t-res">
+    <span class="eyebrow" id="t-res">Resultado</span>
+    <div class="big"><b id="count">0</b><span>peças por chapa</span></div>
+    <svg class="sheet" id="sheet" viewBox="0 0 600 400" role="img" aria-label="Chapa 60 x 40 cm com as peças distribuídas em escala"></svg>
+    <div class="legend" id="legend"></div>
+    <p class="warn" id="warn" hidden></p>
+    <div class="rows">
+      <div class="row key"><span>Custo de material por peça</span><b id="per">—</b></div>
+      <div class="row"><span>Chapas para o pedido</span><b id="sheets">—</b></div>
+      <div class="row"><span>Custo de material do pedido</span><b id="total">—</b></div>
+      <div class="row"><span>Peças que sobram de brinde ou estoque</span><b id="extra">—</b></div>
+      <div class="row"><span>Aproveitamento da chapa</span><b id="use">—</b></div>
+    </div>
+  </section>
+
+  <p class="foot">O custo aqui é só do material. Tempo de máquina, energia e o seu trabalho entram na ferramenta de preço. A chapa é desenhada em escala: 1 cm na tela vale 1 cm na chapa.</p>
+</div>
+
+<script>
+const SHEET = {w:60, h:40};
+const PRESETS = [["Renda extra em casa", [["Chaveiro com nome", 5, 5, "MDF 3 mm"], ["Lembrancinha com nome", 6, 6, "MDF 3 mm"], ["Tag escolar", 7, 3, "MDF 3 mm"], ["Porta-copos gravado", 9, 9, "MDF 3 mm"], ["Marcador de página", 5, 15, "Papel cartão"], ["Topo de bolo de papel", 15, 12, "Papel cartão"]]], ["Ateliê e artesanato", [["Etiqueta de marca", 5, 3, "MDF 3 mm"], ["Tag de embalagem", 5, 9, "Papel kraft"], ["Mandala para pintar", 20, 20, "MDF 3 mm"], ["Régua de patchwork", 15, 15, "Acrílico 3 mm"], ["Botões gravados", 2.5, 2.5, "MDF 3 mm"], ["Gabarito de molde", 20, 30, "Acrílico 3 mm"]]], ["Festas e lembrancinhas", [["Topo de bolo", 15, 12, "Acrílico 3 mm"], ["Nome decorativo", 30, 10, "MDF 3 mm"], ["Mini caixinha", 8, 8, "MDF 3 mm"], ["Convite recortado", 10, 15, "Papel"], ["Plaquinha de maternidade", 25, 20, "MDF 3 mm"], ["Display de mesa", 20, 25, "MDF 3 mm"]]], ["Doces e comida caseira", [["Topo de bolo", 15, 12, "Acrílico 3 mm"], ["Estêncil de bolacha", 10, 10, "Acrílico 2 mm"], ["Plaquinha de doce", 6, 4, "MDF 3 mm"], ["Tag de embalagem", 5, 5, "Papel cartão"], ["Caixa de doces", 14, 14, "MDF 3 mm"], ["Expositor de vitrine", 20, 25, "Acrílico 3 mm"]]], ["Papelaria e presentes", [["Quadro gravado", 20, 25, "MDF 3 mm"], ["Porta-retrato", 18, 23, "MDF 3 mm"], ["Capa de caderno A5", 15, 21, "MDF 3 mm"], ["Cartão recortado", 10, 15, "Papel cartão"], ["Caixa de presente", 12, 12, "MDF 3 mm"], ["Marcador de página", 5, 15, "Papel cartão"]]], ["Comércio do bairro", [["Display de Pix com QR", 10, 15, "Acrílico 3 mm"], ["Placa de horário", 20, 30, "Acrílico 3 mm"], ["Etiqueta de gôndola", 8, 4, "MDF 3 mm"], ["Cardápio de mesa", 15, 20, "Acrílico 3 mm"], ["Chaveiro com logo", 5, 5, "MDF 3 mm"], ["Placa de sinalização", 20, 8, "Acrílico 3 mm"]]]];
+// Valores de exemplo, só para a ferramenta abrir funcionando. A pessoa troca pelo que paga.
+const EXAMPLE_PRICE = {"MDF 3 mm":10,"MDF 2 mm":8,"Acrílico 2 mm":30,"Acrílico 3 mm":40,"Acrílico 4 mm":55,"Papel cartão":3,"Papel kraft":2,"Papelão":2};
+
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+const num = id => { const v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) ? v : 0; };
+
+let saved = {};
+try{ saved = JSON.parse(localStorage.getItem("pepita-precos") || "{}"); }catch(e){ saved = {}; }
+
+// preenche produtos
+const sel = $("preset");
+sel.innerHTML = PRESETS.map(([g,items],gi) =>
+  `<optgroup label="${g}">` + items.map(([n,w,h,m],i) => `<option value="${gi}-${i}">${n} · ${String(w).replace(".",",")} × ${String(h).replace(".",",")} cm</option>`).join("") + `</optgroup>`
+).join("") + `<option value="custom">Medida própria</option>`;
+sel.value = "2-0";
+
+function setPrice(fromSaved){
+  const m = $("mat").value;
+  const hasSaved = saved[m] != null;
+  $("price").value = hasSaved ? saved[m] : (EXAMPLE_PRICE[m] ?? 10);
+  $("price-hint").textContent = hasSaved ? "Valor que você salvou" : "Valor de exemplo. Troque pelo seu";
+}
+
+function applyPreset(){
+  if(sel.value === "custom") return;
+  const [gi,i] = sel.value.split("-").map(Number);
+  const [, w, h, m] = PRESETS[gi][1][i];
+  $("pw").value = w; $("ph").value = h;
+  const opt = [...$("mat").options].find(o => o.text === m);
+  $("mat").value = opt ? m : "Papel cartão";
+  setPrice();
+}
+
+// Grade simples
+function gridCount(W,H,w,h,g){
+  if(w<=0||h<=0||w>W||h>H) return {cols:0,rows:0};
+  return {cols:Math.floor((W+g)/(w+g)), rows:Math.floor((H+g)/(h+g))};
+}
+
+// Melhor encaixe: bloco principal numa direção + sobra preenchida com a peça girada
+function best(W,H,w,h,g){
+  let top = {n:0, parts:[]};
+  for(const [pw,ph,rot] of [[w,h,false],[h,w,true]]){
+    const base = gridCount(W,H,pw,ph,g);
+    // faixa à direita
+    for(let c=base.cols; c>=0; c--){
+      const usedW = c>0 ? c*(pw+g) : 0;
+      const main = c>0 ? {x:0,y:0,cols:c,rows:base.rows,w:pw,h:ph,rot} : null;
+      const sw = W - usedW;
+      const s = gridCount(sw,H,ph,pw,g);
+      const n = (main ? c*base.rows : 0) + s.cols*s.rows;
+      if(n > top.n) top = {n, parts:[main, s.cols*s.rows ? {x:usedW,y:0,cols:s.cols,rows:s.rows,w:ph,h:pw,rot:!rot} : null].filter(Boolean)};
+    }
+    // faixa embaixo
+    for(let r=base.rows; r>=0; r--){
+      const usedH = r>0 ? r*(ph+g) : 0;
+      const main = r>0 ? {x:0,y:0,cols:base.cols,rows:r,w:pw,h:ph,rot} : null;
+      const sh = H - usedH;
+      const s = gridCount(W,sh,ph,pw,g);
+      const n = (main ? base.cols*r : 0) + s.cols*s.rows;
+      if(n > top.n) top = {n, parts:[main, s.cols*s.rows ? {x:0,y:usedH,cols:s.cols,rows:s.rows,w:ph,h:pw,rot:!rot} : null].filter(Boolean)};
+    }
+  }
+  return top;
+}
+
+function update(){
+  const w = num("pw"), h = num("ph"), g = Math.max(0,num("gap")), e = Math.max(0,num("edge"));
+  const price = Math.max(0,num("price")), qty = Math.max(1,Math.round(num("qty")||1)), loss = Math.min(50,Math.max(0,num("loss")));
+  const W = SHEET.w - 2*e, H = SHEET.h - 2*e;
+  const r = (w>0 && h>0) ? best(W,H,w,h,g) : {n:0,parts:[]};
+
+  // desenho
+  const S = 10;
+  let out = `<rect x="1" y="1" width="598" height="398" rx="6" fill="var(--sheet)" stroke="var(--line)" stroke-width="2"/>`;
+  if(e>0) out += `<rect x="${e*S}" y="${e*S}" width="${W*S}" height="${H*S}" fill="none" stroke="var(--muted)" stroke-opacity=".5" stroke-dasharray="6 5" stroke-width="1"/>`;
+  let rotated = 0;
+  for(const p of r.parts){
+    for(let i=0;i<p.rows;i++) for(let j=0;j<p.cols;j++){
+      const x = (e + p.x + j*(p.w+g))*S, y = (e + p.y + i*(p.h+g))*S;
+      const fill = p.rot !== r.parts[0].rot ? "var(--piece2)" : "var(--piece)";
+      if(p.rot !== r.parts[0].rot) rotated++;
+      out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(p.w*S).toFixed(1)}" height="${(p.h*S).toFixed(1)}" rx="${Math.min(5,p.w*S/6,p.h*S/6).toFixed(1)}" fill="${fill}" stroke="var(--gold)" stroke-width="1.2"/>`;
+    }
+  }
+  // cotas
+  out += `<text x="300" y="392" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="var(--muted)">60 cm</text>`;
+  out += `<text x="12" y="200" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="13" fill="var(--muted)" transform="rotate(-90 12 200)">40 cm</text>`;
+  $("sheet").innerHTML = out;
+
+  $("legend").innerHTML = rotated
+    ? `<span><i style="background:var(--piece)"></i>Peças na mesma direção</span><span><i style="background:var(--piece2)"></i>${rotated} giradas para aproveitar a sobra</span>`
+    : "";
+
+  $("count").textContent = r.n;
+  const warn = $("warn");
+  if(r.n === 0){
+    warn.hidden = false;
+    warn.textContent = (w > W && h > W) || (w > W && w > H) || (h > W && h > H) || (Math.min(w,h) > H)
+      ? `Essa peça não cabe na área útil da S5k (${W.toFixed(1).replace(".",",")} × ${H.toFixed(1).replace(".",",")} cm). Divida em partes ou diminua a medida.`
+      : "Coloque a largura e a altura da peça.";
+    ["per","sheets","total","extra","use"].forEach(id => $(id).textContent = "—");
+    return;
+  }
+  warn.hidden = true;
+
+  const needed = Math.ceil(qty * (1 + loss/100));
+  const sheets = Math.ceil(needed / r.n);
+  const per = price / r.n;
+  $("per").textContent = brl(per * (1 + loss/100));
+  $("sheets").textContent = sheets + (sheets === 1 ? " chapa" : " chapas");
+  $("total").textContent = brl(sheets * price);
+  $("extra").textContent = Math.max(0, sheets*r.n - qty) + " un";
+  $("use").textContent = Math.round((r.n * w * h) / (SHEET.w * SHEET.h) * 100) + "%";
+}
+
+sel.addEventListener("change", () => { applyPreset(); update(); });
+$("mat").addEventListener("change", () => { setPrice(); update(); });
+$("price").addEventListener("input", () => {
+  const v = num("price");
+  saved[$("mat").value] = v;
+  try{ localStorage.setItem("pepita-precos", JSON.stringify(saved)); }catch(e){}
+  $("price-hint").textContent = "Valor que você salvou";
+  update();
+});
+["pw","ph"].forEach(id => $(id).addEventListener("input", () => { sel.value = "custom"; update(); }));
+["qty","gap","edge","loss"].forEach(id => $(id).addEventListener("input", update));
+
+applyPreset();
+update();
+</script>
+
+</body></html>

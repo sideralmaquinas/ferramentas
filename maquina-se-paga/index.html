@@ -1,0 +1,278 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Quando a Máquina se Paga</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: uma coluna — resposta grande no topo, gráfico do acumulado contra o valor da máquina, três ritmos, depois os campos */
+:root{
+  --bg:#EEEEEC; --surface:#FFFFFF; --ink:#26282B; --muted:#62666C; --line:#D6D7D4; --field:#F6F6F4;
+  --gold:#F5C400; --gold-ink:#26282B; --gold-soft:#FFF4C2; --good:#4F8A5E; --gridln:#E3E3E0;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F; --field:#1F2123;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; --good:#7FB08C; --gridln:#323539; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F; --field:#1F2123;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; --good:#7FB08C; --gridln:#323539; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
+h1,h2{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:8px}
+header h1{font-size:clamp(32px, 9vw, 48px);font-weight:800;letter-spacing:-.015em}
+header h1 span{background:linear-gradient(transparent 62%, var(--gold) 62%);padding:0 3px}
+header p{color:var(--muted);max-width:54ch}
+
+.result{display:flex;flex-direction:column;gap:14px;background:var(--surface);border:2px solid var(--gold);border-radius:14px;padding:16px}
+.answer{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.answer b{font-family:var(--display);font-size:clamp(56px, 16vw, 84px);font-weight:800;line-height:.9;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.answer span{font-size:20px;font-weight:700}
+.say{font-size:16px;max-width:52ch}
+.chart{width:100%;max-width:100%;height:auto;display:block}
+.warn{font-size:14px;background:var(--gold-soft);padding:10px 12px;border-radius:10px}
+
+.paces{display:grid;grid-template-columns:repeat(3, minmax(0,1fr));gap:10px}
+.pace{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:4px;min-width:0}
+.pace .lbl{font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pace .q{font-family:var(--mono);font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pace b{font-family:var(--display);font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;line-height:1.1}
+.pace.me{border:2px solid var(--gold)}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:14px}
+.panel h2{font-size:18px;font-weight:800}
+.sub{font-size:14px;color:var(--muted);margin-top:-8px}
+.grid{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:12px}
+.full{grid-column:1 / -1}
+label{display:flex;flex-direction:column;gap:5px;font-size:13px;font-weight:600;color:var(--muted);min-width:0}
+input{font:inherit;font-family:var(--mono);font-size:16px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:10px;padding:10px 12px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-soft)}
+.unit{position:relative}
+.unit input{padding-right:60px}
+.unit i{position:absolute;right:12px;top:50%;transform:translateY(-50%);font-style:normal;font-size:13px;color:var(--muted);pointer-events:none;font-family:var(--mono)}
+.unit.pre input{padding-left:38px;padding-right:12px}
+.unit.pre i{left:12px;right:auto}
+.hint{font-size:12.5px;font-weight:500;color:var(--muted)}
+.calc{font-size:15px;display:flex;justify-content:space-between;gap:12px;padding-top:10px;border-top:1px dashed var(--line);font-weight:700}
+.calc b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.chip:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.rows{display:flex;flex-direction:column}
+.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid var(--line);font-size:15px}
+.row b{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;white-space:nowrap}
+.foot{font-size:13px;color:var(--muted)}
+.foot a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px}
+@media (max-width:420px){.paces{grid-template-columns:minmax(0,1fr)}.pace{flex-direction:row;align-items:baseline;justify-content:space-between;flex-wrap:wrap}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Pepita · Ferramenta 05</span>
+    <h1>Quando a máquina <span>se paga</span></h1>
+    <p>Coloque o valor da máquina, quanto sobra em cada peça e quantas você vende por semana. Veja em quanto tempo a S5k volta para o seu bolso.</p>
+  </header>
+
+  <section class="result" aria-live="polite" aria-labelledby="t-res">
+    <span class="eyebrow" id="t-res">No seu ritmo</span>
+    <div class="answer"><b id="big">—</b><span id="bigunit"></span></div>
+    <p class="say" id="say"></p>
+    <svg class="chart" id="chart" viewBox="0 0 640 300" role="img" aria-label="Gráfico do lucro acumulado mês a mês comparado ao valor da máquina"></svg>
+    <p class="warn" id="warn" hidden></p>
+  </section>
+
+  <section aria-labelledby="t-ritmo" style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow" id="t-ritmo">E se você vender mais?</span>
+    <div class="paces" id="paces"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-maq">
+    <h2 id="t-maq">A máquina</h2>
+    <div class="chips" role="group" aria-label="Forma de pagamento">
+      <button class="chip" id="m-vista" data-m="vista" aria-pressed="true">À vista</button>
+      <button class="chip" id="m-parc" data-m="parc" aria-pressed="false">Parcelada</button>
+    </div>
+    <div class="grid" id="g-vista">
+      <label class="full" for="price">Valor da máquina
+        <span class="unit pre"><input id="price" type="number" inputmode="decimal" min="0" step="100" value="15000"><i>R$</i></span>
+        <span class="hint">Valor de exemplo. Coloque o que você pagou ou vai pagar</span>
+      </label>
+    </div>
+    <div class="grid" id="g-parc" hidden>
+      <label for="down">Entrada
+        <span class="unit pre"><input id="down" type="number" inputmode="decimal" min="0" step="100" value="0"><i>R$</i></span>
+      </label>
+      <label for="inst">Valor da parcela
+        <span class="unit pre"><input id="inst" type="number" inputmode="decimal" min="0" step="10" value="1290"><i>R$</i></span>
+      </label>
+      <label for="ninst">Número de parcelas
+        <span class="unit"><input id="ninst" type="number" inputmode="numeric" min="1" step="1" value="12"><i>vezes</i></span>
+      </label>
+    </div>
+    <div class="calc" id="c-total-row" hidden><span>Total da máquina</span><b id="c-total">—</b></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-peca">
+    <h2 id="t-peca">Quanto sobra por peça</h2>
+    <p class="sub">Use os números da ferramenta Preço simples.</p>
+    <div class="grid">
+      <label for="sell">Preço médio de venda
+        <span class="unit pre"><input id="sell" type="number" inputmode="decimal" min="0" step="0.5" value="25"><i>R$</i></span>
+      </label>
+      <label for="cost">Custo por peça
+        <span class="unit pre"><input id="cost" type="number" inputmode="decimal" min="0" step="0.5" value="8"><i>R$</i></span>
+        <span class="hint">Material, energia, embalagem e taxa</span>
+      </label>
+    </div>
+    <div class="calc"><span>Sobra por peça</span><b id="c-margin">—</b></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-ritmo2">
+    <h2 id="t-ritmo2">Seu ritmo de vendas</h2>
+    <div class="grid">
+      <label for="week">Peças vendidas por semana
+        <span class="unit"><input id="week" type="number" inputmode="numeric" min="0" step="1" value="20"><i>peças</i></span>
+        <span class="hint">Seja realista no começo</span>
+      </label>
+      <label for="keep">Quanto vai para pagar a máquina
+        <span class="unit"><input id="keep" type="number" inputmode="numeric" min="1" max="100" step="5" value="100"><i>%</i></span>
+        <span class="hint">O resto fica para você e para material</span>
+      </label>
+    </div>
+    <div class="rows">
+      <div class="row"><span>Sobra por mês</span><b id="r-month">—</b></div>
+      <div class="row"><span>Vai para a máquina por mês</span><b id="r-pay">—</b></div>
+      <div class="row" id="r-cover-row" hidden><span>Peças por mês só para pagar a parcela</span><b id="r-cover">—</b></div>
+      <div class="row"><span>Lucro no primeiro ano, depois de pagar a máquina</span><b id="r-year">—</b></div>
+    </div>
+  </section>
+
+  <p class="foot">Este cálculo usa o que sobra das vendas depois do custo de cada peça. Ele não conta o seu tempo de trabalho nem gastos fixos como aluguel, então use como uma meta, não como garantia. Para chegar ao preço e ao custo de cada peça, use o <a href="../preco-simples/" target="_blank" rel="noopener">Preço simples</a>.</p>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const n = id => { const v = parseFloat(String($(id).value).replace(",", ".")); return isFinite(v) && v > 0 ? v : 0; };
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL",maximumFractionDigits: Math.abs(v) >= 1000 ? 0 : 2});
+const WEEKS_PER_MONTH = 52/12;
+let mode = "vista";
+const FIELDS = ["price","down","inst","ninst","sell","cost","week","keep"];
+try{ const s = JSON.parse(localStorage.getItem("pepita-retorno") || "null"); if(s){ FIELDS.forEach(k => { if(s[k] != null) $(k).value = s[k]; }); if(s.mode) mode = s.mode; } }catch(e){}
+
+function months(m){
+  if(!isFinite(m)) return "—";
+  if(m < 1){ const w = Math.max(1, Math.ceil(m * WEEKS_PER_MONTH)); return w + (w === 1 ? " semana" : " semanas"); }
+  const r = Math.ceil(m); return r + (r === 1 ? " mês" : " meses");
+}
+
+function update(){
+  const parc = mode === "parc";
+  $("g-vista").hidden = parc; $("g-parc").hidden = !parc; $("c-total-row").hidden = !parc; $("r-cover-row").hidden = !parc;
+  const total = parc ? n("down") + n("inst") * Math.max(1, Math.round(n("ninst"))) : n("price");
+  $("c-total").textContent = brl(total);
+
+  const margin = n("sell") - n("cost");
+  $("c-margin").textContent = brl(margin);
+  const perMonth = margin * n("week") * WEEKS_PER_MONTH;
+  const pay = perMonth * Math.min(100, n("keep") || 100) / 100;
+  $("r-month").textContent = margin > 0 ? brl(perMonth) : "—";
+  $("r-pay").textContent = margin > 0 ? brl(pay) : "—";
+  if(parc) $("r-cover").textContent = margin > 0 ? Math.ceil(n("inst") / margin) + " peças" : "—";
+
+  const m = pay > 0 ? total / pay : Infinity;
+  const yearLeft = perMonth * 12 - total;
+  $("r-year").textContent = margin > 0 ? (yearLeft > 0 ? brl(yearLeft) : "Ainda pagando") : "—";
+
+  const warn = $("warn");
+  if(margin <= 0){
+    warn.hidden = false; warn.textContent = "O preço de venda está igual ou abaixo do custo. Assim a máquina nunca se paga. Revise o preço no Preço simples.";
+    $("big").textContent = "—"; $("bigunit").textContent = ""; $("say").textContent = ""; $("chart").innerHTML = ""; renderPaces(margin, total); persist(); return;
+  }
+  if(n("week") <= 0){
+    warn.hidden = false; warn.textContent = "Coloque quantas peças você vende por semana.";
+    $("big").textContent = "—"; $("bigunit").textContent = ""; $("say").textContent = ""; $("chart").innerHTML = ""; renderPaces(margin, total); persist(); return;
+  }
+  warn.hidden = true;
+
+  const txt = months(m).split(" ");
+  $("big").textContent = txt[0]; $("bigunit").textContent = txt.slice(1).join(" ");
+  let say = `Vendendo ${Math.round(n("week"))} peças por semana com sobra de ${brl(margin)} em cada uma, a máquina está paga em ${months(m)}.`;
+  if(parc){
+    const cover = Math.ceil(n("inst") / margin);
+    const perMonthPieces = Math.round(n("week") * WEEKS_PER_MONTH);
+    say += perMonthPieces >= cover
+      ? ` Suas vendas já cobrem a parcela de ${brl(n("inst"))}.`
+      : ` Atenção: para cobrir a parcela de ${brl(n("inst"))} você precisa de ${cover} peças por mês, e hoje está em ${perMonthPieces}.`;
+  }
+  $("say").textContent = say;
+  drawChart(total, pay, m, parc);
+  renderPaces(margin, total);
+  persist();
+}
+
+function drawChart(total, pay, m, parc){
+  const Wd = 640, Ht = 300, L = 64, R = 20, T = 20, B = 40;
+  const horizon = Math.max(3, Math.min(36, Math.ceil(m * 1.35)));
+  const maxY = Math.max(total, pay * horizon) * 1.05;
+  const x = mo => L + (mo / horizon) * (Wd - L - R);
+  const y = v => T + (1 - v / maxY) * (Ht - T - B);
+  const step = Math.pow(10, Math.floor(Math.log10(maxY / 4)));
+  const tick = [1,2,2.5,5,10].map(k => k*step).find(s => maxY / s <= 5) || step*10;
+  let s = "";
+  for(let v = 0; v <= maxY; v += tick){
+    s += `<line x1="${L}" x2="${Wd-R}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="var(--gridln)" stroke-width="1"/>`;
+    s += `<text x="${L-8}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">${v >= 1000 ? (v/1000).toLocaleString("pt-BR") + " mil" : v}</text>`;
+  }
+  const mStep = horizon <= 12 ? (horizon <= 6 ? 1 : 2) : (horizon <= 24 ? 3 : 6);
+  for(let mo = 0; mo <= horizon; mo += mStep){
+    s += `<text x="${x(mo).toFixed(1)}" y="${Ht-B+20}" text-anchor="middle" font-family="JetBrains Mono, monospace" font-size="11" fill="var(--muted)">${mo === 0 ? "hoje" : mo + "m"}</text>`;
+  }
+  // linha do valor da máquina
+  s += `<line x1="${L}" x2="${Wd-R}" y1="${y(total).toFixed(1)}" y2="${y(total).toFixed(1)}" stroke="var(--ink)" stroke-width="2" stroke-dasharray="6 5"/>`;
+  s += `<text x="${Wd-R}" y="${(y(total)-8).toFixed(1)}" text-anchor="end" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--ink)">Valor da máquina ${brl(total)}</text>`;
+  // área do acumulado
+  const pts = []; for(let mo = 0; mo <= horizon; mo++) pts.push([x(mo), y(pay*mo)]);
+  s += `<path d="M${x(0)},${y(0)} ${pts.map(p => `L${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")} L${x(horizon)},${y(0)} Z" fill="var(--gold)" fill-opacity=".22"/>`;
+  s += `<path d="${pts.map((p,i) => `${i?"L":"M"}${p[0].toFixed(1)},${p[1].toFixed(1)}`).join(" ")}" fill="none" stroke="var(--gold)" stroke-width="3" stroke-linejoin="round"/>`;
+  // ponto de virada
+  if(m <= horizon){
+    const px = x(m), py = y(total);
+    s += `<line x1="${px.toFixed(1)}" x2="${px.toFixed(1)}" y1="${py.toFixed(1)}" y2="${y(0)}" stroke="var(--good)" stroke-width="1.5"/>`;
+    s += `<circle cx="${px.toFixed(1)}" cy="${py.toFixed(1)}" r="7" fill="var(--good)" stroke="var(--surface)" stroke-width="3"/>`;
+    const anchor = px > Wd - 160 ? "end" : "start", dx = anchor === "end" ? -12 : 12;
+    s += `<text x="${(px+dx).toFixed(1)}" y="${(py+22).toFixed(1)}" text-anchor="${anchor}" font-family="Figtree, sans-serif" font-size="13" font-weight="700" fill="var(--good)">Paga em ${months(m)}</text>`;
+  }
+  s += `<text x="${L+8}" y="${T+14}" font-family="Figtree, sans-serif" font-size="12.5" fill="var(--muted)">Acumulado para a máquina</text>`;
+  $("chart").innerHTML = s;
+}
+
+function renderPaces(margin, total){
+  const mine = Math.round(n("week"));
+  const keep = Math.min(100, n("keep") || 100) / 100;
+  const set = [...new Set([10, 30, 60, mine].filter(v => v > 0))].sort((a,b) => a-b);
+  const pick = set.length > 3 ? [set[0], set.includes(mine) ? mine : set[1], set[set.length-1]].filter((v,i,a) => a.indexOf(v) === i) : set;
+  const labels = ["Devagar", "Firme", "Acelerado"];
+  $("paces").innerHTML = pick.slice(0,3).map((w, i) => {
+    const m = margin > 0 ? total / (margin * w * WEEKS_PER_MONTH * keep) : Infinity;
+    return `<div class="pace ${w === mine ? "me" : ""}"><span class="lbl">${w === mine ? "Seu ritmo" : labels[i]}</span><span class="q">${w} peças/semana</span><b>${months(m)}</b></div>`;
+  }).join("");
+}
+
+function persist(){ try{ const s = {mode}; FIELDS.forEach(k => s[k] = $(k).value); localStorage.setItem("pepita-retorno", JSON.stringify(s)); }catch(e){} }
+
+document.querySelectorAll("[data-m]").forEach(b => {
+  b.setAttribute("aria-pressed", b.dataset.m === mode);
+  b.onclick = () => { mode = b.dataset.m; document.querySelectorAll("[data-m]").forEach(x => x.setAttribute("aria-pressed", x === b)); update(); };
+});
+FIELDS.forEach(k => $(k).addEventListener("input", update));
+update();
+</script>
+
+</body></html>

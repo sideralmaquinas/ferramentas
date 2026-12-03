@@ -1,0 +1,274 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Primeira Venda em 7 Dias</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: uma coluna — escolha do caminho, progresso, lista de compras, e os 7 dias como linha do tempo com tarefas marcáveis */
+:root{
+  --bg:#EEEEEC; --surface:#FFFFFF; --ink:#26282B; --muted:#62666C; --line:#D6D7D4; --field:#F6F6F4;
+  --gold:#F5C400; --gold-ink:#26282B; --gold-soft:#FFF4C2; --done:#5E8A6A;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F; --field:#1F2123;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; --done:#7FB08C; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F; --field:#1F2123;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; --done:#7FB08C; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:720px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:22px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+a{color:var(--ink);text-decoration-color:var(--gold);text-decoration-thickness:2px;text-underline-offset:3px}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+header{display:flex;flex-direction:column;gap:8px}
+header h1{font-size:clamp(32px, 9vw, 48px);font-weight:800;letter-spacing:-.015em}
+header h1 span{background:linear-gradient(transparent 62%, var(--gold) 62%);padding:0 3px}
+header p{color:var(--muted);max-width:54ch}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{appearance:none;font:inherit;font-size:14px;font-weight:600;color:var(--ink);background:var(--surface);border:1.5px solid var(--line);border-radius:99px;padding:7px 12px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.chip:focus-visible,.btn:focus-visible,.task input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+
+.progress{display:flex;flex-direction:column;gap:8px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px}
+.progress .top{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.progress b{font-family:var(--display);font-size:32px;font-weight:800;font-variant-numeric:tabular-nums}
+.track{height:10px;background:var(--field);border-radius:99px;overflow:hidden}
+.track div{height:100%;background:var(--gold);transition:width .25s}
+.days-dots{display:grid;grid-template-columns:repeat(7, minmax(0,1fr));gap:6px}
+.days-dots span{font-family:var(--mono);font-size:12px;text-align:center;padding:4px 0;border-radius:6px;background:var(--field);color:var(--muted)}
+.days-dots span.ok{background:var(--done);color:#fff}
+
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.panel h2{font-size:20px;font-weight:800}
+.sub{font-size:14px;color:var(--muted)}
+.shop{display:flex;flex-direction:column}
+.shop-row{display:grid;grid-template-columns:24px minmax(0,1fr) 110px;gap:10px;align-items:center;padding:10px 0;border-top:1px solid var(--line)}
+.shop-row .what{font-size:15px;font-weight:600;min-width:0}
+.shop-row .what small{display:block;font-weight:500;color:var(--muted);font-size:13px}
+.shop-row input[type=number]{font-family:var(--mono);font-size:15px;color:var(--ink);background:var(--field);border:1.5px solid var(--line);border-radius:8px;padding:7px 8px 7px 30px;width:100%;min-width:0;font-variant-numeric:tabular-nums}
+.money{position:relative}
+.money i{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-style:normal;font-size:12px;color:var(--muted);font-family:var(--mono);pointer-events:none}
+.shop-total{display:flex;justify-content:space-between;padding-top:12px;border-top:2px solid var(--ink);font-weight:700}
+.shop-total b{font-family:var(--mono);font-weight:500;font-size:18px;font-variant-numeric:tabular-nums}
+
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--done);margin:0;cursor:pointer;flex:none}
+
+/* Dias */
+.timeline{display:flex;flex-direction:column;gap:0}
+.day{display:grid;grid-template-columns:52px minmax(0,1fr);gap:14px}
+.rail{display:flex;flex-direction:column;align-items:center}
+.num{width:44px;height:44px;border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-weight:800;font-size:18px;background:var(--surface);border:2px solid var(--line);flex:none}
+.day.ok .num{background:var(--done);border-color:var(--done);color:#fff}
+.line{width:2px;flex:1;background:var(--line);margin:4px 0}
+.day:last-child .line{display:none}
+.body{padding-bottom:26px;display:flex;flex-direction:column;gap:10px;min-width:0}
+.body h3{font-size:21px;font-weight:800;padding-top:8px}
+.body .goal{font-size:15px;color:var(--muted)}
+.tasks{display:flex;flex-direction:column;gap:8px}
+.task{display:flex;gap:12px;align-items:flex-start;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px;cursor:pointer}
+.task span{font-size:15px;min-width:0}
+.task span small{display:block;color:var(--muted);font-size:13.5px;margin-top:2px}
+.task:has(input:checked) span{color:var(--muted)}
+.task:has(input:checked) span > strong{text-decoration:line-through;text-decoration-color:var(--done)}
+.tip{font-size:14px;background:var(--gold-soft);border-radius:10px;padding:10px 12px}
+.btn{appearance:none;font:inherit;font-weight:700;font-size:14px;background:transparent;color:var(--muted);border:1.5px solid var(--line);border-radius:10px;padding:9px 14px;cursor:pointer;align-self:flex-start}
+.foot{font-size:13px;color:var(--muted)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">Pepita · Ferramenta 04</span>
+    <h1>Primeira venda <span>em 7 dias</span></h1>
+    <p>Um roteiro dia a dia para sair da máquina na caixa até o primeiro pedido pago. Escolha seu caminho e vá marcando o que já fez.</p>
+  </header>
+
+  <section aria-labelledby="t-cam" style="display:flex;flex-direction:column;gap:10px">
+    <span class="eyebrow" id="t-cam">Seu caminho</span>
+    <div class="chips" id="paths" role="group" aria-label="Caminhos"></div>
+  </section>
+
+  <section class="progress" aria-live="polite">
+    <div class="top"><span class="eyebrow">Seu progresso</span><b id="pct">0%</b></div>
+    <div class="track"><div id="bar" style="width:0%"></div></div>
+    <div class="days-dots" id="dots"></div>
+  </section>
+
+  <section class="panel" aria-labelledby="t-shop">
+    <h2 id="t-shop">Lista de compras enxuta</h2>
+    <p class="sub" id="shop-sub"></p>
+    <div class="shop" id="shop"></div>
+    <div class="shop-total"><span>Total da sua lista</span><b id="shop-total">R$ 0,00</b></div>
+    <p class="sub">Coloque o preço que você encontrar na sua cidade. Compre pouco agora: a segunda compra você faz com o dinheiro da primeira venda.</p>
+  </section>
+
+  <section aria-labelledby="t-dias" style="display:flex;flex-direction:column;gap:16px">
+    <h2 id="t-dias" style="font-size:24px;font-weight:800">Os 7 dias</h2>
+    <div class="timeline" id="timeline"></div>
+    <button class="btn" id="reset">Recomeçar este caminho</button>
+    <p class="status sub" id="reset-msg" aria-live="polite"></p>
+  </section>
+
+  <p class="foot">Seu progresso fica salvo neste aparelho. Use as outras ferramentas da Pepita nos dias indicados: <a href="../quantos-cabem/" target="_blank" rel="noopener">Quantos cabem na chapa</a>, <a href="../preco-simples/" target="_blank" rel="noopener">Preço simples</a> e <a href="../vitrine-whatsapp/" target="_blank" rel="noopener">Vitrine de WhatsApp</a>.</p>
+</div>
+
+<script>
+const LINK = {
+  chapa:'<a href="../quantos-cabem/" target="_blank" rel="noopener">Quantos cabem na chapa</a>',
+  preco:'<a href="../preco-simples/" target="_blank" rel="noopener">Preço simples</a>',
+  vitrine:'<a href="../vitrine-whatsapp/" target="_blank" rel="noopener">Vitrine de WhatsApp</a>'
+};
+
+const PATHS = {
+  renda:{name:"Renda extra em casa", hero:"chaveiro com nome", support:"tag escolar", who:"família, vizinhos, colegas da escola dos filhos e da igreja",
+    shop:[["Chapa de MDF 3 mm 60 × 40","4 chapas"],["Argolas de chaveiro","1 pacote de 100"],["Ímãs redondos","1 pacote de 50"],["Saquinhos transparentes","1 pacote de 100"],["Lixa fina 220","2 folhas"]]},
+  atelie:{name:"Ateliê e artesanato", hero:"etiqueta de marca gravada", support:"tag de embalagem em kraft", who:"suas clientes de sempre, grupos de artesanato e outras artesãs da cidade",
+    shop:[["Chapa de MDF 3 mm 60 × 40","3 chapas"],["Papel kraft 180 g ou mais","10 folhas"],["Cordão encerado ou barbante","1 rolo"],["Chapa de acrílico 3 mm 60 × 40","1 chapa"],["Lixa fina 220","2 folhas"]]},
+  festas:{name:"Festas e lembrancinhas", hero:"topo de bolo em acrílico", support:"lembrancinha com nome", who:"mães da escola, decoradoras e buffets do bairro",
+    shop:[["Chapa de acrílico 3 mm 60 × 40","1 chapa (espelhado ou colorido)"],["Chapa de MDF 3 mm 60 × 40","3 chapas"],["Palitos de churrasco ou hastes","1 pacote"],["Cola instantânea","1 tubo"],["Saquinhos transparentes","1 pacote de 100"]]},
+  doces:{name:"Doces e comida caseira", hero:"topo de bolo em acrílico", support:"plaquinha de doce", who:"suas clientes de bolo e doces, e confeiteiras parceiras",
+    shop:[["Chapa de acrílico 3 mm 60 × 40","1 chapa"],["Chapa de MDF 3 mm 60 × 40","2 chapas"],["Papel cartão 240 g","10 folhas"],["Palitos para plaquinha","1 pacote"],["Fita de cetim","1 rolo"]]},
+  presentes:{name:"Papelaria e presentes", hero:"quadro com frase gravada", support:"marcador de página", who:"amigos, colegas de trabalho e quem tem data comemorativa chegando",
+    shop:[["Chapa de MDF 3 mm 60 × 40","4 chapas"],["Papel cartão 240 g","10 folhas"],["Suporte de pé ou gancho para quadro","10 unidades"],["Fita dupla face","1 rolo"],["Papel de seda ou celofane","10 folhas"]]},
+  comercio:{name:"Comércio do bairro", hero:"display de Pix com QR Code", support:"placa de horário", who:"as lojas, salões, lanchonetes e pet shops a até 1 km da sua casa",
+    shop:[["Chapa de acrílico 3 mm 60 × 40","2 chapas (incolor ou preto)"],["Chapa de MDF 3 mm 60 × 40","2 chapas"],["Fita dupla face forte","1 rolo"],["Adesivo vinil para o QR, se precisar","1 folha"],["Pano de microfibra","1 unidade"]]}
+};
+
+function DAYS(p){ return [
+  {t:"Escolha o que vender", g:"Um produto principal e um de apoio. Só dois, para aprender rápido.", tasks:[
+    [`Defina o produto principal: <strong>${p.hero}</strong>`, "É o que você vai oferecer primeiro e repetir até ficar bom."],
+    [`Defina o produto de apoio: <strong>${p.support}</strong>`, "Ele aumenta o pedido de quem já vai comprar."],
+    [`Veja quantos saem por chapa em ${LINK.chapa}`, "Assim você sabe quanto material comprar."],
+    ["Faça a compra da lista enxuta", "Só o necessário para os primeiros pedidos."]
+  ], tip:"Não tente fazer tudo do catálogo. Quem vende bem no começo vende poucas coisas, muito bem feitas."},
+  {t:"Teste o material", g:"Acerte foco, potência e velocidade antes de cortar a peça boa.", tasks:[
+    ["Limpe as lentes e o espelho e confira o foco", "A maioria dos cortes que não atravessam é foco ou lente suja."],
+    ["Corte a grade de teste de potência e velocidade no MDF e no acrílico", "Anote os valores que cortaram limpo."],
+    ["Faça um teste de gravação na sobra da chapa", "Teste claro, médio e escuro."],
+    ["Anote seus parâmetros num papel colado na máquina", "Você vai usar isso todos os dias."]
+  ], tip:"Material errado queima dinheiro. Nunca corte PVC ou couro sintético sem saber a composição: solta gás tóxico e estraga a máquina."},
+  {t:"Faça as amostras", g:"De 3 a 5 peças caprichadas, com nomes de verdade.", tasks:[
+    [`Produza 3 peças de <strong>${p.hero}</strong> com nomes diferentes`, "Use nomes comuns: quem vê se imagina comprando."],
+    [`Produza 2 peças de <strong>${p.support}</strong>`, ""],
+    ["Lixe, limpe a fuligem e dê o acabamento", "Acabamento é o que separa amador de profissional."],
+    ["Fotografe perto da janela, com luz natural e fundo liso", "Foto de cima e foto em uso. Nada de flash."]
+  ], tip:"Essas amostras viram seu mostruário. Guarde todas, não venda nenhuma nesta semana."},
+  {t:"Preço e vitrine", g:"Saber quanto cobrar e ter uma imagem pronta para mostrar.", tasks:[
+    [`Calcule o preço em ${LINK.preco}`, "Inclua seu tempo. Você não trabalha de graça."],
+    [`Monte sua vitrine em ${LINK.vitrine}`, "Coloque as fotos das amostras."],
+    ["Decida a regra de pedido: sinal de 50% no Pix e prazo de entrega", "Escreva isso para não ter que pensar na hora."],
+    ["Defina um pedido mínimo para lembrancinhas e brindes", "Ex.: mínimo de 20 unidades."]
+  ], tip:"Não comece barato para depois subir. É muito mais difícil subir preço do que dar um brinde."},
+  {t:"Ofereça para 20 pessoas", g:`Comece por quem já conhece você: ${p.who}.`, tasks:[
+    ["Poste a vitrine no status do WhatsApp", "Repita amanhã e depois de amanhã."],
+    ["Mande a mensagem pronta, uma por uma, para 20 contatos", "Mensagem individual responde muito mais que grupo."],
+    ["Mostre as amostras ao vivo para 3 pessoas", "No trabalho, na escola, na igreja, na loja da esquina."],
+    ["Anote quem respondeu e quem pediu orçamento", "Esses são seus primeiros clientes."]
+  ], tip:"Vergonha de oferecer é normal. Pense assim: você não está pedindo favor, está mostrando um produto que a pessoa pode querer."},
+  {t:"Feche o primeiro pedido", g:"Transforme uma conversa em pedido pago.", tasks:[
+    ["Responda todos os orçamentos no mesmo dia", "Quem responde rápido vende mais."],
+    ["Confirme por escrito: nome, quantidade, cor, prazo e valor", "Peça para a pessoa responder \"confirmado\"."],
+    ["Receba o sinal de 50% antes de cortar", "Sem sinal, sem corte."],
+    ["Produza o pedido e confira peça por peça", "Confira a grafia dos nomes duas vezes."]
+  ], tip:"Se ninguém fechou ainda, volte para quem pediu orçamento com uma foto de uma peça pronta. Isso destrava muita venda."},
+  {t:"Entregue e peça indicação", g:"Entrega caprichada vira o próximo pedido.", tasks:[
+    ["Embale com cuidado e coloque sua tag ou cartão", "A embalagem é parte do produto."],
+    ["Receba o restante do valor na entrega", ""],
+    ["Mande a mensagem de pós-entrega pedindo foto e indicação", "Está pronta na Vitrine de WhatsApp."],
+    ["Anote o que aprendeu e o que vai melhorar no próximo", "Tempo real de máquina, erros, o que o cliente elogiou."]
+  ], tip:"Poste a foto do cliente usando a peça no status. Prova de que alguém comprou vende mais que qualquer anúncio."}
+];}
+
+let path = "renda", state = {};
+try{ const s = JSON.parse(localStorage.getItem("pepita-7dias") || "null"); if(s){ if(PATHS[s.path]) path = s.path; state = s.state || {}; } }catch(e){}
+const save = () => { try{ localStorage.setItem("pepita-7dias", JSON.stringify({path, state})); }catch(e){} };
+const S = () => (state[path] = state[path] || {tasks:{}, shop:{}, prices:{}});
+const $ = id => document.getElementById(id);
+const brl = v => v.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
+
+function renderPaths(){
+  $("paths").innerHTML = Object.entries(PATHS).map(([k,p]) => `<button class="chip" id="path-${k}" data-k="${k}" aria-pressed="${k===path}">${p.name}</button>`).join("");
+  $("paths").querySelectorAll(".chip").forEach(b => b.onclick = () => { path = b.dataset.k; save(); render(); });
+}
+
+function renderShop(){
+  const p = PATHS[path], s = S();
+  $("shop-sub").textContent = `Para começar no caminho ${p.name.toLowerCase()}, com ${p.hero} e ${p.support}.`;
+  $("shop").innerHTML = p.shop.map(([what, qty], i) => `
+    <div class="shop-row">
+      <input type="checkbox" id="sh-${i}" aria-label="Comprado: ${what}" ${s.shop[i] ? "checked" : ""}>
+      <label class="what" for="sh-${i}">${what}<small>${qty}</small></label>
+      <span class="money"><i>R$</i><input type="number" inputmode="decimal" min="0" step="0.5" id="pz-${i}" placeholder="0,00" aria-label="Preço de ${what}" value="${s.prices[i] ?? ""}"></span>
+    </div>`).join("");
+  p.shop.forEach((_, i) => {
+    $("sh-"+i).onchange = e => { s.shop[i] = e.target.checked; save(); };
+    $("pz-"+i).oninput = e => { s.prices[i] = e.target.value; save(); total(); };
+  });
+  total();
+}
+function total(){
+  const s = S();
+  const t = Object.values(s.prices).reduce((a,v) => a + (parseFloat(String(v).replace(",", ".")) || 0), 0);
+  $("shop-total").textContent = brl(t);
+}
+
+function renderDays(){
+  const days = DAYS(PATHS[path]), s = S();
+  $("timeline").innerHTML = days.map((d, di) => `
+    <article class="day" id="day-${di}">
+      <div class="rail"><span class="num">${di+1}</span><span class="line"></span></div>
+      <div class="body">
+        <h3>${d.t}</h3>
+        <p class="goal">${d.g}</p>
+        <div class="tasks">
+          ${d.tasks.map(([t, sub], ti) => `
+            <label class="task" for="tk-${di}-${ti}">
+              <input type="checkbox" id="tk-${di}-${ti}" ${s.tasks[di+"-"+ti] ? "checked" : ""}>
+              <span>${t}${sub ? `<small>${sub}</small>` : ""}</span>
+            </label>`).join("")}
+        </div>
+        <p class="tip">${d.tip}</p>
+      </div>
+    </article>`).join("");
+  days.forEach((d, di) => d.tasks.forEach((_, ti) => {
+    $(`tk-${di}-${ti}`).onchange = e => { s.tasks[di+"-"+ti] = e.target.checked; save(); progress(); };
+  }));
+  progress();
+}
+
+function progress(){
+  const days = DAYS(PATHS[path]), s = S();
+  let all = 0, done = 0;
+  const dots = days.map((d, di) => {
+    const n = d.tasks.length, c = d.tasks.filter((_, ti) => s.tasks[di+"-"+ti]).length;
+    all += n; done += c;
+    const ok = c === n;
+    $("day-"+di).classList.toggle("ok", ok);
+    return `<span class="${ok ? "ok" : ""}">D${di+1}</span>`;
+  });
+  $("dots").innerHTML = dots.join("");
+  const pct = Math.round(done / all * 100);
+  $("pct").textContent = pct + "%";
+  $("bar").style.width = pct + "%";
+}
+
+let confirmReset = false;
+$("reset").onclick = () => {
+  if(!confirmReset){ confirmReset = true; $("reset").textContent = "Toque de novo para apagar o progresso"; setTimeout(() => { confirmReset = false; $("reset").textContent = "Recomeçar este caminho"; }, 4000); return; }
+  confirmReset = false; $("reset").textContent = "Recomeçar este caminho";
+  state[path] = {tasks:{}, shop:{}, prices:{}}; save(); render();
+  $("reset-msg").textContent = "Progresso apagado. Bom recomeço.";
+};
+
+function render(){ renderPaths(); renderShop(); renderDays(); }
+render();
+</script>
+
+</body></html>

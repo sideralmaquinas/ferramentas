@@ -1,0 +1,545 @@
+<!doctype html><html><head><meta name="robots" content="noindex,nofollow"><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Pepita Sideral</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap">
+<style>
+/* Layout: uma coluna para celular — cabeçalho com a máquina, escolha de perfil, produtos com chapa 60x40 em escala, ferramentas */
+:root{
+  --bg:#EEEEEC; --surface:#FFFFFF; --ink:#26282B; --muted:#62666C; --line:#D6D7D4;
+  --gold:#F5C400; --gold-ink:#26282B; --gold-soft:#FFF4C2; --sheet:#E9DCC2; --piece:#C9A86A;
+  --display:"Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --body:"Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; --sheet:#4A4031; --piece:#C9A86A; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#1B1C1E; --surface:#25272A; --ink:#F1F1EF; --muted:#A3A6AB; --line:#383B3F;
+  --gold:#F5C400; --gold-ink:#1B1C1E; --gold-soft:#3A3318; --sheet:#4A4031; --piece:#C9A86A; color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.5}
+.wrap{max-width:760px;margin:0 auto;padding-block:20px 56px;padding-left:max(16px, env(safe-area-inset-left, 0px));padding-right:max(16px, env(safe-area-inset-right, 0px));display:flex;flex-direction:column;gap:36px}
+h1,h2,h3{font-family:var(--display);text-wrap:balance;margin:0;line-height:1.1}
+p{margin:0}
+.eyebrow{font-size:12px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+
+/* Hero */
+.hero{display:flex;flex-direction:column;gap:14px}
+.brand{display:flex;align-items:center;gap:10px}
+.nugget{width:34px;height:34px;flex:none}
+.hero h1{font-size:clamp(44px, 12vw, 72px);font-weight:800;letter-spacing:-.02em}
+.hero h1 span{background:linear-gradient(transparent 62%, var(--gold) 62%);padding:0 4px}
+.lede{font-size:18px;max-width:34ch;color:var(--ink)}
+.spec{display:flex;flex-wrap:wrap;gap:8px;margin-top:4px}
+.spec span{font-family:var(--mono);font-size:12.5px;padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--surface);font-variant-numeric:tabular-nums}
+.spec span b{color:var(--muted);font-weight:500}
+
+/* Perfis */
+.section{display:flex;flex-direction:column;gap:14px}
+.section h2{font-size:26px;font-weight:800}
+.profiles{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:10px}
+.profile{appearance:none;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);border-radius:14px;padding:14px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:4px;font:inherit;transition:border-color .15s, transform .15s}
+.profile:hover{border-color:var(--muted)}
+.profile:focus-visible,.card:focus-visible,.tool:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.profile .who{font-family:var(--display);font-weight:800;font-size:19px}
+.profile .what{font-size:13.5px;color:var(--muted);line-height:1.35}
+.profile[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.profile[aria-pressed="true"] .what{color:var(--gold-ink);opacity:.8}
+
+/* Produtos */
+.intro{color:var(--muted);max-width:60ch}
+.cards{display:grid;grid-template-columns:repeat(2, minmax(0,1fr));gap:10px}
+.card{appearance:none;font:inherit;color:inherit;text-align:left;cursor:pointer;background:var(--surface);border:1.5px solid var(--line);border-radius:12px;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+.card h3{font-family:var(--body);font-size:15px;font-weight:700;line-height:1.25}
+.card .meta{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:11.5px;font-weight:600;padding:3px 8px;border-radius:99px;background:var(--bg);color:var(--muted)}
+.card .fit{font-family:var(--mono);font-size:12.5px;font-variant-numeric:tabular-nums;margin-top:auto}
+.card .fit b{font-size:18px;font-weight:500;color:var(--ink)}
+.card[aria-pressed="true"]{border-color:var(--gold);box-shadow:0 0 0 2px var(--gold) inset}
+
+/* Chapa */
+.sheetbox{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:16px;display:flex;flex-direction:column;gap:12px}
+.sheethead{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
+.sheethead h3{font-size:20px;font-weight:800}
+.sheethead .count{font-family:var(--mono);font-size:14px;font-variant-numeric:tabular-nums}
+.sheethead .count b{font-size:26px;color:var(--ink)}
+.sheet{width:100%;max-width:100%;aspect-ratio:60/40;display:block}
+.note{font-size:13.5px;color:var(--muted)}
+.why{font-size:15px}
+.use{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:700;background:var(--gold-soft);color:var(--ink);padding:5px 10px;border-radius:8px;align-self:flex-start}
+
+/* Ferramentas */
+.tools{display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tool{display:grid;grid-template-columns:28px minmax(0,1fr) auto;gap:12px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.tool .n{font-family:var(--mono);font-size:13px;color:var(--muted);padding-top:3px}
+.tool h3{font-family:var(--body);font-size:16px;font-weight:700}
+.tool p{font-size:14px;color:var(--muted)}
+.status{font-size:11.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:4px 8px;border-radius:6px;white-space:nowrap}
+.status.soon{background:var(--bg);color:var(--muted)}
+.status.next{background:var(--gold);color:var(--gold-ink)}
+.toollink{color:inherit;text-decoration:none}
+.toollink:hover h3{text-decoration:underline;text-decoration-color:var(--gold);text-decoration-thickness:3px;text-underline-offset:3px}
+.foot{font-size:13px;color:var(--muted);border-top:1px solid var(--line);padding-top:16px}
+
+@media (max-width:420px){.cards{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+
+<div class="wrap">
+  <header class="hero">
+    <div class="brand">
+      <svg class="nugget" viewBox="0 0 40 40" aria-hidden="true"><path d="M8 24 L13 11 L25 7 L34 16 L32 29 L19 34 Z" fill="var(--gold)"/><path d="M13 11 L19 20 L25 7 M19 20 L34 16 M19 20 L19 34 M19 20 L8 24" stroke="var(--gold-ink)" stroke-opacity=".25" stroke-width="1.4" fill="none"/></svg>
+      <span class="eyebrow">Sideral · Kit de largada</span>
+    </div>
+    <h1><span>Pepita</span></h1>
+    <p class="lede">Para quem está começando com pouco e quer a primeira renda com a laser. Escolha o caminho mais perto do que você já faz e veja o que produzir na primeira semana.</p>
+    <div class="spec" aria-label="Máquina S5k">
+      <span><b>máquina</b> S5k</span>
+      <span><b>área</b> 60 × 40 cm</span>
+      <span><b>tubo</b> 50–60 W</span>
+      <span><b>MDF</b> até 3 mm</span>
+      <span><b>acrílico</b> até 4 mm</span>
+      <span><b>+</b> papel, papelão, gravação</span>
+    </div>
+  </header>
+
+  <section class="section" aria-labelledby="t-perfil">
+    <span class="eyebrow">Passo 1</span>
+    <h2 id="t-perfil">Qual é o seu caminho?</h2>
+    <div class="profiles" id="profiles" role="group" aria-label="Perfis"></div>
+  </section>
+
+  <section class="section" aria-labelledby="t-prod">
+    <span class="eyebrow">Passo 2</span>
+    <h2 id="t-prod">O que fazer primeiro</h2>
+    <p class="intro" id="intro"></p>
+    <div class="cards" id="cards"></div>
+    <div class="sheetbox" id="sheetbox" aria-live="polite">
+      <div class="sheethead">
+        <h3 id="s-name"></h3>
+        <div class="count"><b id="s-count"></b> por chapa</div>
+      </div>
+      <svg class="sheet" id="sheet" viewBox="0 0 600 400" role="img" aria-label="Chapa 60 x 40 cm com as peças distribuídas"></svg>
+      <p class="why" id="s-why"></p>
+      <span class="use" id="s-use"></span>
+      <p class="note">Chapa de 60 × 40 cm desenhada em escala, com 5 mm de espaço entre as peças. Peças mais claras foram giradas para aproveitar a sobra.</p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="t-tools">
+    <span class="eyebrow">Passo 3</span>
+    <h2 id="t-tools">Ferramentas da Pepita</h2>
+    <div class="tools">
+      <a class="tool toollink" href="../quantos-cabem/" target="_blank" rel="noopener"><span class="n">01</span><div><h3>Quantos cabem na chapa</h3><p>Escolha a peça e veja quantas saem de uma chapa 60 × 40 e quanto custa cada uma.</p></div><span class="status next">Abrir</span></a>
+      <a class="tool toollink" href="../preco-simples/" target="_blank" rel="noopener"><span class="n">02</span><div><h3>Preço simples</h3><p>Material, máquina, seu tempo e embalagem. Sai o preço pronto para mandar no WhatsApp.</p></div><span class="status next">Abrir</span></a>
+      <a class="tool toollink" href="../vitrine-whatsapp/" target="_blank" rel="noopener"><span class="n">03</span><div><h3>Vitrine de WhatsApp</h3><p>Cardápio em imagem para status e catálogo, com mensagens prontas para oferecer.</p></div><span class="status next">Abrir</span></a>
+      <a class="tool toollink" href="../primeira-venda/" target="_blank" rel="noopener"><span class="n">04</span><div><h3>Primeira venda em 7 dias</h3><p>Lista de compras enxuta, primeiro produto e para quem oferecer, dia a dia.</p></div><span class="status next">Abrir</span></a>
+      <a class="tool toollink" href="../maquina-se-paga/" target="_blank" rel="noopener"><span class="n">05</span><div><h3>Quando a máquina se paga</h3><p>Quantas peças por semana você precisa vender para a S5k se pagar.</p></div><span class="status next">Abrir</span></a>
+    </div>
+  </section>
+
+  <p class="foot">Pepita é o degrau de entrada da escada Sideral: Garimpo, Pente Fino, Filão e Mina Própria, numa versão do tamanho da S5k. Os arquivos de cada produto vêm do Acervo.</p>
+</div>
+
+<script>
+const GAP = 0.5; // cm entre peças
+const SHEET = {w:60, h:40};
+
+const PROFILES = {
+ "renda": {
+  "who": "Renda extra em casa",
+  "what": "Começando agora, sem experiência",
+  "intro": "Você começa vendendo para quem já conhece: família, vizinhos, escola e igreja. Peças pequenas, com nome, que saem rápido e quase não têm erro.",
+  "items": [
+   {
+    "n": "Chaveiro com nome",
+    "m": "MDF 3 mm",
+    "w": 5,
+    "h": 5,
+    "why": "O primeiro produto ideal: muitos por chapa, barato e serve para qualquer tema.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Lembrancinha com nome",
+    "m": "MDF 3 mm",
+    "w": 6,
+    "h": 6,
+    "why": "Ímã ou chaveiro com o nome do aniversariante. Vende em lote de 30 a 50.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Tag escolar",
+    "m": "MDF 3 mm",
+    "w": 7,
+    "h": 3,
+    "why": "Nome da criança para mochila e lancheira. Volta às aulas é a época forte.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Porta-copos gravado",
+    "m": "MDF 3 mm",
+    "w": 9,
+    "h": 9,
+    "why": "Jogo de 4 ou 6 com frase ou desenho. A gravação é ponto forte da S5k.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Marcador de página",
+    "m": "Papel cartão",
+    "w": 5,
+    "h": 15,
+    "why": "Recorte vazado delicado. Material quase de graça e vende em kit.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Topo de bolo de papel",
+    "m": "Papel cartão",
+    "w": 15,
+    "h": 12,
+    "why": "Versão econômica do topo, para a festa simples. Treina o corte de papel.",
+    "use": "Sideral Lotes"
+   }
+  ]
+ },
+ "atelie": {
+  "who": "Ateliê e artesanato",
+  "what": "Costura, pintura, crochê, decoupage",
+  "intro": "Você já cria com as mãos. A laser corta as bases que hoje você compra prontas e deixa sua peça com cara de marca.",
+  "items": [
+   {
+    "n": "Etiqueta de marca",
+    "m": "MDF 3 mm",
+    "w": 5,
+    "h": 3,
+    "why": "Seu nome gravado para costurar ou pendurar na peça.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Tag de embalagem",
+    "m": "Papel kraft",
+    "w": 5,
+    "h": 9,
+    "why": "Tag com furo para cordão. Custo baixo e valoriza qualquer entrega.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Mandala para pintar",
+    "m": "MDF 3 mm",
+    "w": 20,
+    "h": 20,
+    "why": "Base recortada para pintura ou decoupage. Vende pintada ou crua, em kit.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Régua de patchwork",
+    "m": "Acrílico 3 mm",
+    "w": 15,
+    "h": 15,
+    "why": "Gabarito com marcações gravadas. Quem costura compra em kit de tamanhos.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Botões gravados",
+    "m": "MDF 3 mm",
+    "w": 2.5,
+    "h": 2.5,
+    "why": "Botão com desenho ou inicial. Rápido e vende em cartela.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Gabarito de molde",
+    "m": "Acrílico 3 mm",
+    "w": 20,
+    "h": 30,
+    "why": "Molde rígido da peça que você corta sempre. Dura anos.",
+    "use": "Arquivo no Acervo"
+   }
+  ]
+ },
+ "festas": {
+  "who": "Festas e lembrancinhas",
+  "what": "Decoração, aniversário, chá, batizado",
+  "intro": "Toda festa precisa de topo, nome, lembrancinha e convite. É pedido pequeno, personalizado e que se repete o ano inteiro.",
+  "items": [
+   {
+    "n": "Topo de bolo",
+    "m": "Acrílico 3 mm",
+    "w": 15,
+    "h": 12,
+    "why": "Nome e idade em acrílico. Sai em poucos minutos e toda festa precisa de um.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Nome decorativo",
+    "m": "MDF 3 mm",
+    "w": 30,
+    "h": 10,
+    "why": "Nome para mesa do bolo, quarto ou porta. Pedido personalizado sem fim.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Mini caixinha",
+    "m": "MDF 3 mm",
+    "w": 8,
+    "h": 8,
+    "why": "Caixinha de lembrança com tampa gravada.",
+    "use": "Sideral Caixas"
+   },
+   {
+    "n": "Convite recortado",
+    "m": "Papel",
+    "w": 10,
+    "h": 15,
+    "why": "Convite com recorte vazado. Material barato e preço de produto especial.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Plaquinha de maternidade",
+    "m": "MDF 3 mm",
+    "w": 25,
+    "h": 20,
+    "why": "Nome do bebê para a porta. Ticket maior, sai uma de cada vez.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Display de mesa",
+    "m": "MDF 3 mm",
+    "w": 20,
+    "h": 25,
+    "why": "Placa com tema da festa para enfeitar a mesa principal.",
+    "use": "Arquivo no Acervo"
+   }
+  ]
+ },
+ "doces": {
+  "who": "Doces e comida caseira",
+  "what": "Confeitaria, bolos, salgados, marmitas",
+  "intro": "Sua cliente já está comprando a comida. Topo, plaquinha, tag e caixa entram no mesmo pedido e aumentam o valor de cada encomenda.",
+  "items": [
+   {
+    "n": "Topo de bolo",
+    "m": "Acrílico 3 mm",
+    "w": 15,
+    "h": 12,
+    "why": "Nome e idade em acrílico, vendido junto com o bolo.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Estêncil de bolacha",
+    "m": "Acrílico 2 mm",
+    "w": 10,
+    "h": 10,
+    "why": "Molde vazado para decorar com glacê ou açúcar.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Plaquinha de doce",
+    "m": "MDF 3 mm",
+    "w": 6,
+    "h": 4,
+    "why": "\"Feito com amor\" ou o nome da sua marca, espetado no doce.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Tag de embalagem",
+    "m": "Papel cartão",
+    "w": 5,
+    "h": 5,
+    "why": "Fecha o saquinho ou a marmita com a sua marca.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Caixa de doces",
+    "m": "MDF 3 mm",
+    "w": 14,
+    "h": 14,
+    "why": "Caixa para 4 ou 6 doces finos. Vira presente.",
+    "use": "Sideral Caixas"
+   },
+   {
+    "n": "Expositor de vitrine",
+    "m": "Acrílico 3 mm",
+    "w": 20,
+    "h": 25,
+    "why": "Placa com nome do produto e preço para feira ou balcão.",
+    "use": "Arquivo no Acervo"
+   }
+  ]
+ },
+ "presentes": {
+  "who": "Papelaria e presentes",
+  "what": "Datas comemorativas, papelaria personalizada",
+  "intro": "Dia das Mães, Natal, formatura, professor. Presente com nome ou frase gravada vende o ano todo, em ondas.",
+  "items": [
+   {
+    "n": "Quadro gravado",
+    "m": "MDF 3 mm",
+    "w": 20,
+    "h": 25,
+    "why": "Frase ou desenho gravado. Presente pronto para datas comemorativas.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Porta-retrato",
+    "m": "MDF 3 mm",
+    "w": 18,
+    "h": 23,
+    "why": "Moldura recortada com nome ou data.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Capa de caderno A5",
+    "m": "MDF 3 mm",
+    "w": 15,
+    "h": 21,
+    "why": "Capa gravada com nome para caderno ou agenda.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Cartão recortado",
+    "m": "Papel cartão",
+    "w": 10,
+    "h": 15,
+    "why": "Cartão com recorte vazado para acompanhar o presente.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Caixa de presente",
+    "m": "MDF 3 mm",
+    "w": 12,
+    "h": 12,
+    "why": "Embalagem que já é parte do presente.",
+    "use": "Sideral Caixas"
+   },
+   {
+    "n": "Marcador de página",
+    "m": "Papel cartão",
+    "w": 5,
+    "h": 15,
+    "why": "Brinde para professor, livraria ou igreja.",
+    "use": "Arquivo no Acervo"
+   }
+  ]
+ },
+ "comercio": {
+  "who": "Comércio do bairro",
+  "what": "Lojas, salões, pet shops, igrejas, escolas",
+  "intro": "Quem tem loja precisa de placa, display e brinde. É venda para empresa, pertinho de você, e que volta a comprar.",
+  "items": [
+   {
+    "n": "Display de Pix com QR",
+    "m": "Acrílico 3 mm",
+    "w": 10,
+    "h": 15,
+    "why": "Plaquinha de balcão com o QR Code do Pix. Todo comércio precisa.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Placa de horário",
+    "m": "Acrílico 3 mm",
+    "w": 20,
+    "h": 30,
+    "why": "Horário de funcionamento para a porta da loja.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Etiqueta de gôndola",
+    "m": "MDF 3 mm",
+    "w": 8,
+    "h": 4,
+    "why": "Plaquinha de preço ou nome do produto na prateleira.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Cardápio de mesa",
+    "m": "Acrílico 3 mm",
+    "w": 15,
+    "h": 20,
+    "why": "Para lanchonete, café ou sorveteria do bairro.",
+    "use": "Arquivo no Acervo"
+   },
+   {
+    "n": "Chaveiro com logo",
+    "m": "MDF 3 mm",
+    "w": 5,
+    "h": 5,
+    "why": "Brinde para cliente da loja. Pedido de 50, 100 unidades.",
+    "use": "Sideral Lotes"
+   },
+   {
+    "n": "Placa de sinalização",
+    "m": "Acrílico 3 mm",
+    "w": 20,
+    "h": 8,
+    "why": "Banheiro, Caixa, Saída. Vende em conjunto.",
+    "use": "Arquivo no Acervo"
+   }
+  ]
+ }
+};
+
+function grid(W,H,w,h,g){ if(w<=0||h<=0||w>W||h>H) return {cols:0,rows:0}; return {cols:Math.floor((W+g)/(w+g)), rows:Math.floor((H+g)/(h+g))}; }
+function best(w,h){
+  const W = SHEET.w, H = SHEET.h, g = GAP; let top = {n:0, parts:[]};
+  for(const [pw,ph] of [[w,h],[h,w]]){
+    const b = grid(W,H,pw,ph,g);
+    for(let c=b.cols;c>=0;c--){ const u=c*(pw+g), s=grid(W-u,H,ph,pw,g), n=c*b.rows+s.cols*s.rows;
+      if(n>top.n) top={n,parts:[c?{x:0,y:0,cols:c,rows:b.rows,w:pw,h:ph}:null, s.cols*s.rows?{x:u,y:0,cols:s.cols,rows:s.rows,w:ph,h:pw,rot:1}:null].filter(Boolean)}; }
+    for(let r=b.rows;r>=0;r--){ const u=r*(ph+g), s=grid(W,H-u,ph,pw,g), n=b.cols*r+s.cols*s.rows;
+      if(n>top.n) top={n,parts:[r?{x:0,y:0,cols:b.cols,rows:r,w:pw,h:ph}:null, s.cols*s.rows?{x:0,y:u,cols:s.cols,rows:s.rows,w:ph,h:pw,rot:1}:null].filter(Boolean)}; }
+  }
+  return top;
+}
+function fit(w,h){ return best(w,h); }
+
+let profile = "renda", item = 0;
+try{ const s = localStorage.getItem("pepita-perfil"); if(s && PROFILES[s]) profile = s; }catch(e){}
+
+const $ = id => document.getElementById(id);
+
+function renderProfiles(){
+  $("profiles").innerHTML = Object.entries(PROFILES).map(([k,p]) =>
+    `<button class="profile" id="p-${k}" data-k="${k}" aria-pressed="${k===profile}"><span class="who">${p.who}</span><span class="what">${p.what}</span></button>`).join("");
+  $("profiles").querySelectorAll(".profile").forEach(b => b.onclick = () => {
+    profile = b.dataset.k; item = 0;
+    try{ localStorage.setItem("pepita-perfil", profile); }catch(e){}
+    render();
+  });
+}
+
+function renderCards(){
+  const p = PROFILES[profile];
+  $("intro").textContent = p.intro;
+  $("cards").innerHTML = p.items.map((it,i) => {
+    const f = fit(it.w,it.h);
+    return `<button class="card" id="c-${profile}-${i}" data-i="${i}" aria-pressed="${i===item}">
+      <h3>${it.n}</h3>
+      <div class="meta"><span class="chip">${it.m}</span><span class="chip">${it.w} × ${it.h} cm</span></div>
+      <div class="fit"><b>${f.n}</b> por chapa</div></button>`;
+  }).join("");
+  $("cards").querySelectorAll(".card").forEach(c => c.onclick = () => { item = +c.dataset.i; renderCards(); renderSheet(); });
+}
+
+function renderSheet(){
+  const it = PROFILES[profile].items[item];
+  const r = best(it.w,it.h), S = 10;
+  let out = `<rect x="1" y="1" width="598" height="398" rx="6" fill="var(--sheet)" stroke="var(--line)" stroke-width="2"/>`;
+  for(const p of r.parts) for(let i=0;i<p.rows;i++) for(let j=0;j<p.cols;j++){
+    const x=(p.x+j*(p.w+GAP))*S, y=(p.y+i*(p.h+GAP))*S;
+    out += `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${(p.w*S).toFixed(1)}" height="${(p.h*S).toFixed(1)}" rx="${Math.min(6,p.w*S/6,p.h*S/6).toFixed(1)}" fill="var(--piece)" fill-opacity="${p.rot?0.7:1}" stroke="var(--gold)" stroke-width="1.5"/>`;
+  }
+  $("sheet").innerHTML = out;
+  $("s-name").textContent = it.n;
+  $("s-count").textContent = r.n;
+  $("s-why").textContent = it.why;
+  $("s-use").textContent = "Use: " + it.use;
+}
+
+function render(){ renderProfiles(); renderCards(); renderSheet(); }
+render();
+</script>
+
+</body></html>
