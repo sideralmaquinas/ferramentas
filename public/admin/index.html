@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Painel — Ferramentas Sideral</title>
+<link rel="icon" href="/icones/icone-192.png">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;600;800;900&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#141414;color:#eee;font-family:Montserrat,system-ui,sans-serif}
+.w{max-width:1180px;margin:0 auto;padding:28px 20px 60px}
+header{display:flex;align-items:center;gap:16px;flex-wrap:wrap}header img{height:30px}
+header nav{margin-left:auto;display:flex;gap:10px}
+a{color:#F5A524}
+.btn{font:inherit;font-weight:700;font-size:14px;padding:9px 14px;border-radius:10px;border:1.5px solid rgba(245,165,36,.5);background:none;color:#e9e4da;cursor:pointer;text-decoration:none}
+.btn.cheio{background:#F5A524;color:#141414;border-color:#F5A524}
+.btn.perigo{border-color:#a04a3f;color:#ff8a7a}
+h1{font-size:30px;font-weight:900;margin:26px 0 6px}
+h2{color:#F5A524;font-size:13px;letter-spacing:.16em;text-transform:uppercase;margin:36px 0 12px;font-weight:800}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.card{background:#1c1c1c;border:1px solid #2a2a2a;border-radius:14px;padding:16px}
+.card b{display:block;font-size:30px;font-weight:900}.card span{color:#a9a49b;font-size:13px}
+textarea,input[type=search]{width:100%;font:inherit;font-size:14px;padding:12px;border-radius:10px;border:1.5px solid #333;background:#111;color:#fff}
+textarea{min-height:110px}
+.acoes{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid #262626;vertical-align:top}
+th{color:#8f8a81;font-weight:600;font-size:12px;text-transform:uppercase;letter-spacing:.06em}
+.tab{overflow:auto;background:#1a1a1a;border:1px solid #262626;border-radius:12px}
+.st{font-weight:700;font-size:12px;padding:3px 8px;border-radius:99px}
+.ativo{background:#1f3a22;color:#9be29b}.inativo{background:#3a1f1f;color:#ff8a7a}
+.alerta{color:#F5A524;font-weight:700}
+.msg{margin-top:10px;font-size:14px;color:#9be29b;min-height:20px}
+small.dica{color:#8f8a81;display:block;margin-top:6px;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="w">
+<header><img src="/capas/logo.png" alt="Sideral"><nav><a class="btn" href="/">Ferramentas</a><a class="btn" href="/sair">Sair</a></nav></header>
+<h1>Painel de acesso</h1>
+<p style="color:#a9a49b;margin:0">Quem pode entrar nas Ferramentas Sideral, quem está usando e o que a Hotmart avisou.</p>
+
+<div class="cards" style="margin-top:22px">
+  <div class="card"><b id="cAtivos">–</b><span>assinantes ativos</span></div>
+  <div class="card"><b id="cInativos">–</b><span>inativos</span></div>
+  <div class="card"><b id="cUsaram">–</b><span>usaram nos últimos 30 dias</span></div>
+</div>
+
+<h2>Adicionar ou bloquear e-mails</h2>
+<textarea id="texto" placeholder="Cole aqui um ou mais e-mails — pode colar a planilha exportada da Hotmart inteira, os e-mails são encontrados automaticamente."></textarea>
+<div class="acoes">
+  <button class="btn cheio" data-acao="ativar">Liberar acesso</button>
+  <button class="btn" data-acao="desconectar">Desconectar aparelhos</button>
+  <button class="btn perigo" data-acao="desativar">Bloquear</button>
+  <button class="btn perigo" data-acao="remover">Remover da lista</button>
+</div>
+<small class="dica">Use "Liberar acesso" para importar os assinantes atuais e para dar acesso de cortesia. Depois disso, a Hotmart mantém a lista atualizada sozinha.</small>
+<div class="msg" id="msg"></div>
+
+<h2>Assinantes</h2>
+<input type="search" id="busca" placeholder="Buscar por e-mail ou nome">
+<small class="dica"><span class="alerta">●</span> = muitos endereços de internet diferentes nos últimos 30 dias (possível conta compartilhada).</small>
+<div class="tab" style="margin-top:10px"><table><thead><tr><th>E-mail</th><th>Status</th><th>Origem</th><th>Aparelhos</th><th>Acessos 30d</th><th>Último acesso</th></tr></thead><tbody id="tAss"></tbody></table></div>
+
+<h2>Ferramentas mais usadas (30 dias)</h2>
+<div class="tab"><table><thead><tr><th>Página</th><th>Acessos</th><th>Pessoas</th></tr></thead><tbody id="tFer"></tbody></table></div>
+
+<h2>Últimos acessos</h2>
+<div class="tab"><table><thead><tr><th>Quando</th><th>E-mail</th><th>Página</th><th>IP</th></tr></thead><tbody id="tUlt"></tbody></table></div>
+
+<h2>Avisos recebidos da Hotmart</h2>
+<div class="tab"><table><thead><tr><th>Quando</th><th>Evento</th><th>E-mail</th><th>Produto</th><th>Resultado</th></tr></thead><tbody id="tHot"></tbody></table></div>
+</div>
+<script>
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s ?? '').replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const data = (t) => t ? new Date(t).toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }) : '—';
+let lista = [];
+
+function desenharAssinantes() {
+  const q = $('busca').value.trim().toLowerCase();
+  $('tAss').innerHTML = lista.filter((a) => !q || a.email.includes(q) || (a.nome || '').toLowerCase().includes(q)).map((a) => `
+    <tr><td>${esc(a.email)}${a.nome ? `<br><small style="color:#8f8a81">${esc(a.nome)}</small>` : ''}</td>
+    <td><span class="st ${a.status === 'ativo' ? 'ativo' : 'inativo'}">${esc(a.status)}</span></td>
+    <td>${esc(a.origem || '')}${a.ultimo_evento ? `<br><small style="color:#8f8a81">${esc(a.ultimo_evento)}</small>` : ''}</td>
+    <td>${a.aparelhos}</td>
+    <td>${a.acessos_30d}${a.ips_30d >= 6 ? ` <span class="alerta" title="${a.ips_30d} IPs diferentes">● ${a.ips_30d} IPs</span>` : ''}</td>
+    <td>${data(a.ultimo_acesso)}</td></tr>`).join('') || '<tr><td colspan="6">Nenhum assinante ainda.</td></tr>';
+}
+
+async function carregar() {
+  const [a, r] = await Promise.all([fetch('/api/admin/assinantes').then((x) => x.json()), fetch('/api/admin/relatorio').then((x) => x.json())]);
+  lista = a.assinantes || [];
+  desenharAssinantes();
+  $('cAtivos').textContent = r.resumo.ativos; $('cInativos').textContent = r.resumo.inativos; $('cUsaram').textContent = r.resumo.usaram_30d;
+  $('tFer').innerHTML = r.ferramentas.map((f) => `<tr><td>${esc(f.caminho)}</td><td>${f.acessos}</td><td>${f.pessoas}</td></tr>`).join('') || '<tr><td colspan="3">Sem dados ainda.</td></tr>';
+  $('tUlt').innerHTML = r.ultimos.map((u) => `<tr><td>${data(u.quando)}</td><td>${esc(u.email)}</td><td>${esc(u.caminho)}</td><td>${esc(u.ip)}</td></tr>`).join('') || '<tr><td colspan="4">Sem dados ainda.</td></tr>';
+  $('tHot').innerHTML = r.hotmart.map((h) => `<tr><td>${data(h.recebido_em)}</td><td>${esc(h.evento)}</td><td>${esc(h.email)}</td><td>${esc(h.produto)}</td><td>${esc(h.resultado)}</td></tr>`).join('') || '<tr><td colspan="5">Nenhum aviso recebido ainda.</td></tr>';
+}
+
+document.querySelectorAll('[data-acao]').forEach((b) => b.addEventListener('click', async () => {
+  const acao = b.dataset.acao;
+  if ((acao === 'desativar' || acao === 'remover') && !confirm('Confirmar? Essas pessoas perdem o acesso na hora.')) return;
+  const r = await fetch('/api/admin/assinantes', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ acao, texto: $('texto').value }) }).then((x) => x.json());
+  $('msg').style.color = r.ok ? '#9be29b' : '#ff8a7a';
+  $('msg').textContent = r.ok ? `Pronto: ${r.quantidade} e-mail(s) atualizados.` : (r.erro === 'nenhum_email' ? 'Nenhum e-mail encontrado no texto.' : 'Erro: ' + r.erro);
+  if (r.ok) { $('texto').value = ''; carregar(); }
+}));
+$('busca').addEventListener('input', desenharAssinantes);
+carregar();
+</script>
+</body>
+</html>
