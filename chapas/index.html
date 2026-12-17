@@ -131,7 +131,7 @@ input[type=range]{width:100%;accent-color:var(--accent)}
 .sheetwrap{padding:14px;overflow-x:auto}
 .sheetwrap svg{width:100%;min-width:480px;height:auto;display:block}
 .pbox{fill:none;stroke:var(--accent);stroke-width:1px;stroke-dasharray:3 3;vector-effect:non-scaling-stroke;opacity:.55}
-.work{position:absolute;left:-10000px;top:0;width:800px;height:800px;overflow:hidden;visibility:hidden}
+.work{position:absolute;left:-10000px;top:0;width:800px;height:800px;overflow:hidden;opacity:0;pointer-events:none}
 .example{font-size:11.5px;color:var(--warn);background:var(--warn-soft);border-radius:999px;padding:2px 9px;justify-self:start}
 </style>
 <header class="top">
@@ -204,7 +204,7 @@ function parseSVG(text,name){
   let skippedUse=live.querySelectorAll('use').length;
   live.querySelectorAll(GEO).forEach(el=>{
     if(el.closest('defs,clipPath,mask,symbol,pattern,marker')) return;
-    const cs=getComputedStyle(el); if(cs.display==='none'||cs.visibility==='hidden') return;
+    const cs=getComputedStyle(el); if(cs.display==='none'||el.closest('[visibility="hidden"]')) return;
     let bb; try{ bb=el.getBBox(); }catch(e){ return; } if(!bb||(bb.width===0&&bb.height===0)) return;
     const sc=el.getScreenCTM(); if(!sc) return; const M=inv.multiply(sc);
     const pts=[[bb.x,bb.y],[bb.x+bb.width,bb.y],[bb.x,bb.y+bb.height],[bb.x+bb.width,bb.y+bb.height]].map(([x,y])=>{const p=new DOMPoint(x,y).matrixTransform(M);return [p.x*k,p.y*k];});
